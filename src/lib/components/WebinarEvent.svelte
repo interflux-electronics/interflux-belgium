@@ -56,7 +56,7 @@
       size="medium"
       icon="cloud-download"
       iconPosition="left"
-      url="{PUBLIC_CDN_HOST}/{webinar.document.path}.pdf"
+      url="{PUBLIC_CDN_HOST}/{webinar.document.path}-EN.pdf"
     />
   </div>
 </li>
