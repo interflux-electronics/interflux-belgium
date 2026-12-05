@@ -1,7 +1,10 @@
 <script lang="ts">
-  import { m } from '$lib/paraglide/messages';
-  import PastWebinarEvent from '$lib/components/PastWebinarEvent.svelte';
+  import WebinarEvent from '$lib/components/WebinarEvent.svelte';
+  import Image from '$lib/components/Image.svelte';
   import chain from '$lib/helpers/chain';
+  import { m } from '$lib/paraglide/messages';
+  import { markdown } from '$lib/helpers/markdown';
+  import { PUBLIC_CDN_HOST } from '$env/static/public';
   import type { Webinar } from '$lib/types';
   import type { LayoutProps } from './$types';
 
@@ -58,8 +61,31 @@
 
 <section id="videos">
   <ul>
+    <li id="lead">
+      <div id="host">
+        <h2 class="h3">{m.speaker()}</h2>
+        <Image src="{PUBLIC_CDN_HOST}/images/people/steven-teliszewski@160x160.jpg" />
+        <p>
+          <span>Steven Teliszewski</span>
+          <span>{m.coo_at_interflux()}</span>
+          <span>{m.many_years_experience()}</span>
+        </p>
+      </div>
+
+      <div id="audience">
+        <h2 class="h3">{m.audience()}</h2>
+        <ul>
+          <li>✅ {m.production_managers()}</li>
+          <li>✅ {m.process_engineers()}</li>
+          <li>✅ {m.production_engineers()}</li>
+          <li>✅ {m.machine_operators()}</li>
+          <li>✅ {m.quality_control()}</li>
+        </ul>
+      </div>
+    </li>
+
     {#each pastWebinars as webinar (webinar.id)}
-      <PastWebinarEvent {webinar} />
+      <WebinarEvent {webinar} />
     {/each}
   </ul>
 </section>
@@ -114,7 +140,88 @@
     }
   }
 
+  #lead {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    @include widescreen {
+      gap: 40px; // larger than .webinar
+      width: 500px; // same
+      padding: 40px; // same
+      margin: 10px; // same
+    }
+    @include desktop {
+      gap: vw(40px); // larger than .webinar
+      width: vw(500px); // same
+      padding: vw(30px); // same
+      margin: vw(10px); // same
+    }
+    @include tablet {
+      // TODO
+    }
+    @include mobile {
+      // TODO
+    }
+
+    #host,
+    #audience {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      @include widescreen {
+        gap: 20px;
+      }
+      @include desktop {
+        gap: vw(20px);
+      }
+      @include tablet {
+        // TODO
+      }
+      @include mobile {
+        // TODO
+      }
+    }
+
+    #host {
+      p {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      :global {
+        picture {
+          overflow: hidden;
+          border-radius: 50%;
+          @include widescreen {
+            width: 100px;
+          }
+          @include desktop {
+            width: vw(100px);
+          }
+          @include tablet {
+            width: vw-tablet(100px);
+          }
+          @include mobile {
+            width: vw-mobile(100px);
+          }
+        }
+      }
+    }
+
+    #audience {
+      ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+  }
+
   #videos {
+    display: flex;
+    justify-content: center;
+    background-color: var(--grey-0);
     @include widescreen {
       padding: 80px 0;
     }
@@ -129,6 +236,21 @@
     }
     > ul {
       position: relative;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      @include widescreen {
+        width: 1560px;
+      }
+      @include desktop {
+        width: vw(1560px);
+      }
+      @include tablet {
+        // TODO
+      }
+      @include mobile {
+        // TODO
+      }
     }
   }
 </style>

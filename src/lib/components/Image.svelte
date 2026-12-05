@@ -2,11 +2,11 @@
   import Shimmer from '$lib/components/Shimmer.svelte';
 
   interface Props {
-    id: string;
+    id?: string;
     src: string;
-    alt: string;
-    width: number;
-    height: number;
+    alt?: string;
+    width?: number;
+    height?: number;
   }
 
   let { id, src, alt, width, height }: Props = $props();

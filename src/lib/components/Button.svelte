@@ -280,6 +280,23 @@
           }
         }
       }
+
+      &.cloud-download {
+        .icon {
+          @include widescreen {
+            width: 24px;
+          }
+          @include desktop {
+            width: vw(24px);
+          }
+          @include tablet {
+            width: vw-tablet(24px);
+          }
+          @include mobile {
+            width: vw-mobile(24px);
+          }
+        }
+      }
     }
 
     // Styles
