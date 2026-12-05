@@ -56,19 +56,20 @@ h6 {
   color: var(--grey-7);
 
   @include widescreen {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   @include desktop {
-    font-size: vw(17px);
+    font-size: vw(18px);
   }
 
   @include tablet {
-    font-size: vw-tablet(17px);
+    font-size: vw-tablet(18px); // TODO
   }
 
   @include mobile {
-    font-size: vw-mobile(17px);
+    font-size: vw-mobile(18px);
+    font-size: 4.8vw; // slight larger
   }
 }
 

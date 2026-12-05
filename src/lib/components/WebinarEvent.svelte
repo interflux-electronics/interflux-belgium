@@ -1,12 +1,8 @@
 <script lang="ts">
-  import { PUBLIC_CDN_HOST } from '$env/static/public';
   import Button from '$lib/components/Button.svelte';
-  import Image from '$lib/components/Image.svelte';
-  import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
   import ResponsiveVideo from '$lib/components/ResponsiveVideo.svelte';
-  import { spanEachWord } from '$lib/helpers/spanEachWord';
-  import { markdown } from '$lib/helpers/markdown';
   import { m } from '$lib/paraglide/messages';
+  import { PUBLIC_CDN_HOST } from '$env/static/public';
   import type { Webinar } from '$lib/types';
 
   interface Props {
@@ -31,7 +27,7 @@
 <li class="webinar">
   <div class="content">
     <h2 class="h3">{webinar.title}</h2>
-    <p><small>{humanStartDate}</small></p>
+    <p class="date"><small>{humanStartDate}</small></p>
     <p>{webinar.topic}</p>
   </div>
 
@@ -74,13 +70,14 @@
     box-sizing: border-box;
     background-color: white;
     border: 1px solid var(--grey-1);
-    align-self: flex-start;
+
     @include widescreen {
       gap: 20px;
       width: 500px;
       padding: 40px;
       margin: 10px;
       border-radius: 10px;
+      box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.1);
     }
     @include desktop {
       gap: vw(20px);
@@ -88,20 +85,37 @@
       padding: vw(30px);
       margin: vw(10px);
       border-radius: vw(10px);
+      box-shadow: 0 vw(3px) vw(6px) 0 rgba(0, 0, 0, 0.1);
     }
     @include tablet {
-      // TODO
+      gap: 2vw;
+      width: 80vw;
+      padding: 8vw;
+      margin: 2vw;
+      border-radius: 1vw;
+      box-shadow: 0 vw(3px) vw(6px) 0 rgba(0, 0, 0, 0.1);
     }
     @include mobile {
-      // TODO
+      gap: 6vw;
+      width: 100vw;
+      padding: 12vw 6vw;
+      margin-bottom: -1px;
     }
 
     .content {
       display: flex;
       flex-direction: column;
-      :global {
-        .button {
-          align-self: flex-start;
+      height: 100%;
+
+      h2 {
+        @include mobile {
+          text-align: center;
+          padding: 0 10vw;
+        }
+      }
+      p.date {
+        @include mobile {
+          text-align: center;
         }
       }
     }
@@ -114,11 +128,30 @@
       :global {
         .button.orange {
           position: absolute;
-          top: -160px;
-          width: 150px;
-          left: calc(50% - 75px);
+          z-index: 1;
+          left: 50%;
+          @include widescreen {
+            top: -160px;
+            width: 150px;
+            transform: translateX(-75px);
+          }
+          @include desktop {
+            top: vw(-160px);
+            width: vw(150px);
+            transform: translateX(vw(-75px));
+          }
+          @include tablet {
+            top: -22vw;
+            width: 20vw;
+            transform: translateX(-10vw);
+          }
+          @include mobile {
+            top: -36vw;
+            width: 40vw;
+            transform: translateX(-20vw);
+          }
         }
-        .button {
+        .button.green {
           width: 100%;
         }
       }
