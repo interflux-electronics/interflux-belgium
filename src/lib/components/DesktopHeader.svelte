@@ -36,9 +36,11 @@
     clip.style = `width: 0px`;
     closeMenu();
   }
+
+  let theme = $derived([page.data.header?.theme || 'blue'].join());
 </script>
 
-<header id="desktop" class={page.data.headerTheme}>
+<header id="desktop" class={theme}>
   <div class="bg"></div>
 
   <nav>
@@ -138,7 +140,6 @@
   header {
     position: relative;
     background: rgba(var(--blue-5), 100%);
-    transition: all 400ms var(--ease-out-expo);
     z-index: 3;
     flex-shrink: 0;
 
@@ -200,6 +201,7 @@
       height: 100%;
       left: 0;
       top: 0;
+      transition: all 400ms var(--ease-out-expo);
     }
     .left {
       a#logo {

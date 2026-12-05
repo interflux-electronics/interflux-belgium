@@ -23,7 +23,7 @@
 
   console.log('✅ /');
   // svelte-ignore state_referenced_locally
-  console.log({ products, events });
+  console.log('✅ /', products.length, events.length);
 
   let heroPhrase: string = $state('');
 
@@ -231,10 +231,8 @@
   </div>
 </section>
 
-{#if isLoading}
-  <Events isLoading={true} />
-{:else}
-  <Events isLoading={false} {events} />
+{#if events.length}
+  <Events {events} />
 {/if}
 
 <section id="why">

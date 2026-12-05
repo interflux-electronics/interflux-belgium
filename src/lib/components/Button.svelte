@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Svg } from '$lib/components';
   import type { Snippet } from 'svelte';
-  import type { Icon } from '$lib/types';
+  import type { Icon } from '$lib/components/Svg.svelte';
 
   // legacy tertiary orange
 
@@ -11,6 +11,7 @@
     theme?:
       | 'primary green'
       | 'primary orange'
+      | 'secondary'
       | 'secondary ghost'
       | 'tertiary ghost'
       | 'product-list-expander'
@@ -22,6 +23,7 @@
     id?: string;
     class?: string;
     isBusy?: boolean;
+    disabled?: boolean;
     children?: Snippet;
   }
 
@@ -36,6 +38,7 @@
     id,
     class: classNamePassedIn = '',
     isBusy,
+    disabled = false,
     children
   }: Props = $props();
 
@@ -46,6 +49,7 @@
       theme,
       icon ? `has-icon icon-${iconPosition} ${icon}` : 'no-icon',
       isBusy ? 'busy' : 'idle',
+      disabled ? 'disabled' : '',
       classNamePassedIn
     ].join(' ')
   );
@@ -68,7 +72,7 @@
     {/if}
   </a>
 {:else}
-  <button {id} onclick={onClick} class={classNames}>
+  <button {id} {disabled} onclick={onClick} class={classNames}>
     {#if icon}
       <div class="icon">
         <Svg name={icon} />
@@ -108,8 +112,15 @@
     transition: box-shadow 200ms var(--ease-out-expo);
 
     // All buttons slightly compress when clicked
-    &:active {
+    &:active:not(:disabled) {
       transform: scale(0.98);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+      pointer-events: none;
+      box-shadow: none;
     }
 
     &.icon-left {
@@ -261,6 +272,41 @@
           gap: vw-mobile(10px); // TODO: review
         }
       }
+
+      &.arrow-down,
+      &.arrow-up {
+        .icon {
+          @include widescreen {
+            width: 12px;
+          }
+          @include desktop {
+            width: vw(12px);
+          }
+          @include tablet {
+            width: vw-tablet(12px);
+          }
+          @include mobile {
+            width: vw-mobile(12px); // TODO: review
+          }
+        }
+      }
+
+      &.cloud-download {
+        .icon {
+          @include widescreen {
+            width: 24px;
+          }
+          @include desktop {
+            width: vw(24px);
+          }
+          @include tablet {
+            width: vw-tablet(24px);
+          }
+          @include mobile {
+            width: vw-mobile(24px);
+          }
+        }
+      }
     }
 
     // Styles
@@ -319,13 +365,13 @@
           0 3px 6px rgba(black, 0.2);
       }
 
-      // :global {
-      //   svg {
-      //     [fill] {
-      //       fill: var(--grey-5);
-      //     }
-      //   }
-      // }
+      :global {
+        svg {
+          [fill] {
+            fill: var(--grey-5);
+          }
+        }
+      }
 
       // &.white-border {
       //   border-color: rgba(white, 0.5);
@@ -364,25 +410,6 @@
           }
         }
       }
-
-      // &.blue-focus {
-      //   &:hover,
-      //   &:focus {
-      //     color: var(--blue-0);
-      //     border-color: var(--blue-0);
-      //     box-shadow: inset 0 0 0 1px var(--blue-0);
-      //     :global {
-      //       svg {
-      //         [fill] {
-      //           fill: var(--blue-0);
-      //         }
-      //       }
-      //     }
-      //   }
-      //   &:focus {
-      //     box-shadow: 0 0 0 1px var(--blue-0) inset;
-      //   }
-      // }
 
       // &.orange {
       //   &:hover,

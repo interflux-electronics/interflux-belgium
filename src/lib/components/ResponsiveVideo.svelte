@@ -6,9 +6,10 @@
   interface Props {
     path: string;
     variations?: VariationList | '';
+    playing?: boolean;
   }
 
-  let { path, variations = '' }: Props = $props();
+  let { path, variations = '', playing = $bindable(false) }: Props = $props();
 
   let hasValidData = $derived(path && variations);
 
@@ -49,6 +50,12 @@
   let WEBMsrc = $derived(`${cdnHost}/${path}@${closestWEBMsize}.webm`);
 
   let showVideo = $derived(optimalWidth && optimalHeight && (closestMP4size || closestWEBMsize));
+
+  let videoEl: HTMLVideoElement | undefined = $state();
+
+  export function play() {
+    void videoEl?.play();
+  }
 
   // Accepts and array of sizes "200x200".
   // Returns the one which is above and closest to the optimal width.
@@ -124,7 +131,15 @@
     </svg>
 
     {#if showVideo}
-      <video controls width={optimalWidth} height={optimalHeight} poster={closestPoster}>
+      <video
+        bind:this={videoEl}
+        width={optimalWidth}
+        height={optimalHeight}
+        poster={closestPoster}
+        controls
+        onplay={() => (playing = true)}
+        onpause={() => (playing = false)}
+      >
         {#if closestWEBMsize}
           <source src={WEBMsrc} type="video/webm" />
         {/if}

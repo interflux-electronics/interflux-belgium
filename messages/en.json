@@ -198,5 +198,20 @@
 
   "lead_based_soldering": "lead-based soldering",
   "lead_free_soldering": "lead-based soldering",
-  "dip_fluxing": "dip fluxing"
+  "dip_fluxing": "dip fluxing",
+  "watch_replay": "Watch replay",
+  "download_slides": "Download slides",
+  "coo_at_interflux": "COO at Interflux Electronics",
+  "many_years_experience": "30+ years of field experience",
+  "speaker": "Speaker",
+  "topic": "Topic",
+  "audience": "Audience",
+
+  "production_managers": "Production managers",
+  "process_engineers": "Process engineers",
+  "production_engineers": "Production engineers",
+  "machine_operators": "Machine operators",
+  "quality_control": "Quality control",
+
+  "play_video": "Play video"
 }

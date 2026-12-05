@@ -1,20 +1,17 @@
-import { normalizeJsonApi, getJson } from '$lib/helpers';
-import { getOptions } from '$lib/state/headers.svelte';
+import { api } from '$lib/helpers/api';
 import type { PageServerLoad } from './$types';
+import type { Product, Event } from '$lib/types';
 
-export const load: PageServerLoad = async ({ fetch }) => {
+export const load: PageServerLoad = async ({ parent, fetch }) => {
+  await parent();
+
   console.log('⛵️ /');
 
+  const includes = ['main_family', 'sub_family'].join(',');
+
   const [products, events] = await Promise.all([
-    fetch(
-      `/api/v1/public/products?filter[onFrontPage]=true&include=main_family,sub_family`,
-      getOptions
-    )
-      .then(getJson)
-      .then(normalizeJsonApi),
-    fetch(`/api/v1/public/events?include=country&upcoming=true`, getOptions)
-      .then(getJson)
-      .then(normalizeJsonApi)
+    api(fetch).get<Product[]>(`/v1/public/products?filter[onFrontPage]=true&include=${includes}`),
+    api(fetch).get<Event[]>(`/v1/public/events?include=country&upcoming=true`)
   ]);
 
   console.log('✅ /', products.length, events.length);
@@ -22,60 +19,6 @@ export const load: PageServerLoad = async ({ fetch }) => {
   return {
     products,
     events,
-    headerTheme: 'blue overlap' // configured per route
+    header: { theme: 'blue overlap' }
   };
 };
-
-// <a data-sveltekit-preload-data>
-
-// activate() {
-//   this.page.update({
-//     id: 'homepage',
-//     title: 'Interflux'
-//   });
-// }
-
-// async model() {
-//   if (this.cachedPayload) {
-//     return this.cachedPayload;
-//   }
-
-//   const results = await hashSettled({
-//     products: this.store.query('product', {
-//       filter: { onFrontPage: true },
-//       include: 'main_family,sub_family'
-//     }),
-//     events: this.store.query('event', {
-//       include: 'country'
-//     })
-//   });
-
-//   return {
-//     products:
-//       results.products.state === 'fulfilled' ? results.products.value : null,
-//     events: results.events.state === 'fulfilled' ? results.events.value : null
-//   };
-// }
-
-// model() {
-//   if (this.cachedPayload) {
-//     return this.cachedPayload;
-//   }
-
-//   const payload = {
-//     products: this.store.query('product', {
-//       filter: { onFrontPage: true },
-//       include: 'main_family,sub_family'
-//     }),
-//     events: this.store.query('event', {
-//       include: 'country'
-//     })
-//   };
-
-//   return hash(payload);
-// }
-
-//   afterModel(model) {
-//     this.headData.update(this.seo.homepage(model.events));
-//   }
-// }
