@@ -23,6 +23,7 @@
     id?: string;
     class?: string;
     isBusy?: boolean;
+    disabled?: boolean;
     children?: Snippet;
   }
 
@@ -37,6 +38,7 @@
     id,
     class: classNamePassedIn = '',
     isBusy,
+    disabled = false,
     children
   }: Props = $props();
 
@@ -47,6 +49,7 @@
       theme,
       icon ? `has-icon icon-${iconPosition} ${icon}` : 'no-icon',
       isBusy ? 'busy' : 'idle',
+      disabled ? 'disabled' : '',
       classNamePassedIn
     ].join(' ')
   );
@@ -69,7 +72,7 @@
     {/if}
   </a>
 {:else}
-  <button {id} onclick={onClick} class={classNames}>
+  <button {id} {disabled} onclick={onClick} class={classNames}>
     {#if icon}
       <div class="icon">
         <Svg name={icon} />
@@ -109,8 +112,15 @@
     transition: box-shadow 200ms var(--ease-out-expo);
 
     // All buttons slightly compress when clicked
-    &:active {
+    &:active:not(:disabled) {
       transform: scale(0.98);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+      pointer-events: none;
+      box-shadow: none;
     }
 
     &.icon-left {
