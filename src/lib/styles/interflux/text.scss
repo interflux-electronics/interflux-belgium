@@ -75,6 +75,7 @@ h6 {
 p,
 .p {
   margin: 0; // Counter the browser defaults
+  line-height: 180%;
 
   @include widescreen {
     font-size: 16px;
