@@ -53,10 +53,14 @@
       classNamePassedIn
     ].join(' ')
   );
+
+  let external = $derived(url && url.startsWith('http'));
+  let rel = $derived(url && external ? 'external noopener noreferrer' : null);
+  let target = $derived(url && external ? '_blank' : null);
 </script>
 
 {#if url}
-  <a href={url} class={classNames} {id} onclick={onClick}>
+  <a href={url} class={classNames} {id} onclick={onClick} {rel} {target}>
     {#if icon}
       <div class="icon">
         <Svg name={icon} />
