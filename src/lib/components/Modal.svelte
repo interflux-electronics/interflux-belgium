@@ -26,7 +26,7 @@
         />
 
         <div class="box" onclick={preventBubble}>
-          <svelte:component this={modal.component} {...modal.props} />
+          <modal.component {...modal.props} />
         </div>
       </div>
     </div>
