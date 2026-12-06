@@ -42,7 +42,7 @@
   ];
 
   // The filters as set by the users
-  let query: string | '' = $state('');
+  let query: string | undefined = $state(undefined);
   let category: Option | undefined = $state(undefined);
   let language: Option | undefined = $state(undefined);
 
@@ -138,11 +138,11 @@
 
   let count = $derived(filteredDocs.length);
   let count_in_words = $derived.by(() => {
-    if (count < 1) {
+    if (query && count < 1) {
       return m.no_matches_for({ query });
     }
 
-    if (count === 1) {
+    if (query && count === 1) {
       return m.one_document();
     }
 
@@ -177,7 +177,11 @@
   <div class="labels">
     <div class="left">
       <p>
-        {@html mark(file.label, query)}
+        {#if query}
+          {@html mark(file.label, query)}
+        {:else}
+          {file.label}
+        {/if}
       </p>
     </div>
 
