@@ -70,6 +70,7 @@
       flex-direction: row;
       justify-content: flex-start;
       flex-wrap: wrap;
+      align-items: center;
     }
     &.vertical {
       flex-direction: column;

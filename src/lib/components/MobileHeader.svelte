@@ -2,6 +2,7 @@
   import { m } from '$lib/paraglide/messages';
   import { header } from '$lib/state/header.svelte';
   import { page } from '$lib/state/page.svelte';
+  import { page as app } from '$app/state';
   import { scroll } from '$lib/state/scroll.svelte';
   import { PUBLIC_CDN_HOST } from '$env/static/public';
   import { Button, Svg } from '$lib/components';
@@ -60,13 +61,21 @@
   });
 
   let classes = $derived([
+    app.data.header?.theme || 'blue',
     expanded ? 'expanded' : 'collapsed',
     `${view}-view`,
-    header.theme ? header.theme : 'no-theme',
     nearTop ? 'near-top' : 'not-near-top',
     scroll.goingDown ? 'scrolling-down' : 'scrolling-up',
     showBackButton ? 'show-back-button' : 'no-back-button'
   ]);
+
+  $effect(() => {
+    if (view === 'hamburger') {
+      page.unfreeze();
+    } else {
+      page.freeze();
+    }
+  });
 </script>
 
 {#if header.visible && (mobile.current || tablet.current)}
@@ -138,7 +147,7 @@
         </div>
 
         <div id="products" class="menu" bind:offsetHeight={productsHeight}>
-          {#each productLinks as link}
+          {#each productLinks as link (link.url)}
             <Button
               url={link.url}
               theme="stacked small white left"
@@ -160,7 +169,7 @@
         </div>
 
         <div id="processes" class="menu" bind:offsetHeight={processesHeight}>
-          {#each processLinks as link}
+          {#each processLinks as link (link.url)}
             <Button
               url={link.url}
               theme="stacked small white left"
@@ -337,15 +346,15 @@
       // For the webinar page
       &.green {
         &.collapsed {
-          #top {
-            background: rgba(var(--green-3), 0.95);
+          nav {
+            background: rgba(#2e6b41, 0.95); // green-3
           }
         }
       }
 
       nav {
         transition: all var(--ease-out-expo) 800ms;
-        background: rgba(var(--blue-5), 0.95);
+        background: rgba(#16385a, 0.95); // blue-5
         width: 100vw;
         overflow: hidden;
         position: fixed;

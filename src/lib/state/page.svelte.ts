@@ -1,4 +1,5 @@
 import { page as app } from '$app/state';
+import { tick } from 'svelte';
 
 export const page = $state({
   frozen: false,
@@ -6,6 +7,8 @@ export const page = $state({
   lastScroll: 0,
 
   freeze() {
+    if (this.frozen) return;
+
     // Remember URL for later
     this.lastPath = app.url.pathname;
 
@@ -17,18 +20,22 @@ export const page = $state({
     this.frozen = true;
   },
 
-  unfreeze() {
+  async unfreeze() {
+    if (this.frozen === false) return;
+
+    // If route changed, scroll to top of viewport.
+    // If same route, scroll <Page> below <Modal> back to original Y position.
+    const scrollToY = app.url.pathname === this.lastPath ? this.lastScroll : 0;
+
     // Make <Page> position: relative again.
     this.frozen = false;
 
-    // // If route changed, scroll to top of viewport.
-    // // If same route, scroll <Page> below <Modal> back to original Y position.
-    const scrollToY = app.url.pathname === this.lastPath ? this.lastScroll : 0;
-
-    // Scroll the viewport
+    // Wait until Svelte has applied position: relative (and dropped style:top).
+    // scrollTo while still position: fixed cannot reach lastScroll — the page
+    // is out of document flow and the document is only viewport-tall.
+    await tick();
     window.scrollTo(0, scrollToY);
 
-    // Reset
     this.lastScroll = 0;
   }
 });
