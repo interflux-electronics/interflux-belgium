@@ -138,59 +138,41 @@
     }
     :global {
       i {
-        font-size: 12px;
-        min-width: 16px;
-        padding: 0 3px;
-        height: 16px;
-        border-radius: 10px;
         background-color: var(--grey-1);
         flex-shrink: 0;
         display: flex;
         justify-content: center;
         align-items: center;
         font-style: normal;
+        @include widescreen {
+          font-size: 12px;
+          min-width: 16px;
+          padding: 0 3px;
+          height: 16px;
+          border-radius: 10px;
+        }
+        @include desktop {
+          font-size: vw(12px);
+          min-width: vw(16px);
+          padding: 0 vw(3px);
+          height: vw(16px);
+          border-radius: vw(10px);
+        }
+        @include tablet {
+          font-size: vw-tablet(12px);
+          min-width: vw-tablet(16px);
+          padding: 0 vw-tablet(3px);
+          height: vw-tablet(16px);
+          border-radius: vw-tablet(10px);
+        }
+        @include mobile {
+          font-size: vw-mobile(12px);
+          min-width: vw-mobile(16px);
+          padding: 0 vw-mobile(3px);
+          height: vw-mobile(16px);
+          border-radius: vw-mobile(10px);
+        }
       }
     }
-
-    // &.has-icon {
-    //   display: flex;
-    //   flex-direction: row-reverse;
-    //   align-items: center;
-    //   @include widescreen {
-    //     gap: 6px;
-    //   }
-    //   @include desktop {
-    //     gap: vw(6px);
-    //   }
-    //   @include tablet {
-    //     gap: vw-tablet(6px);
-    //   }
-    //   @include mobile {
-    //     gap: vw-mobile(6px);
-    //   }
-    //   :global {
-    //     svg {
-    //       @include widescreen {
-    //         width: 12px;
-    //         height: 12px;
-    //       }
-    //       @include desktop {
-    //         width: vw(12px);
-    //         height: vw(12px);
-    //       }
-    //       @include tablet {
-    //         width: vw-tablet(12px);
-    //         height: vw-tablet(12px);
-    //       }
-    //       @include mobile {
-    //         width: vw-mobile(12px);
-    //         height: vw-mobile(12px);
-    //       }
-    //       [fill] {
-    //         fill: white;
-    //       }
-    //     }
-    //   }
-    // }
   }
 </style>
