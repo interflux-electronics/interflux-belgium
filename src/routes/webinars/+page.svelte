@@ -1,4 +1,5 @@
 <script lang="ts">
+  import HeaderHero from '$lib/components/HeaderHero.svelte';
   import WebinarEvent from '$lib/components/WebinarEvent.svelte';
   import Image from '$lib/components/Image.svelte';
   import chain from '$lib/helpers/chain';
@@ -14,11 +15,7 @@
   let pastWebinars: Webinar[] = $derived(chain(webinars).rejectBy('isUpcoming').toArray());
 </script>
 
-<section id="hero">
-  <div class="liner">
-    <h1>{m.webinars()}</h1>
-  </div>
-</section>
+<HeaderHero h1={m.webinars()} theme="three" />
 
 <section id="videos">
   <ul>
@@ -53,51 +50,6 @@
 
 <style lang="scss">
   @use '$lib/styles/components' as *;
-
-  h1 {
-    font-family: var(--extra-bold);
-    color: white;
-    line-height: 100%;
-    text-align: center;
-    @include widescreen {
-      font-size: 40px;
-    }
-    @include desktop {
-      font-size: vw(40px);
-    }
-    @include tablet {
-      font-size: vw-tablet(40px);
-    }
-    @include mobile {
-      font-size: vw-mobile(40px);
-    }
-  }
-
-  #hero {
-    position: relative;
-    overflow: hidden;
-    .liner {
-      position: relative;
-      z-index: 1;
-      max-width: 100vw;
-      background-image: url('#{$cdn}/images/public/hero-circuit-boards-green-2@1200x320.jpg');
-      background-size: cover;
-      background-position: 50% 100%;
-      background-color: var(--green-3);
-      @include widescreen {
-        padding: 185px 0 95px;
-      }
-      @include desktop {
-        padding: vw(185px) 0 vw(95px);
-      }
-      @include tablet {
-        padding: 32vw 0 20vw;
-      }
-      @include mobile {
-        padding: 50vw 0 36vw;
-      }
-    }
-  }
 
   #lead {
     display: flex;
