@@ -4,6 +4,7 @@
   import { mark, downcase } from '$lib/helpers';
   import chain from '$lib/helpers/chain';
   import { m } from '$lib/paraglide/messages';
+  import { mobile } from '$lib/state/media.svelte';
 
   import Svg from '$lib/components/Svg.svelte';
   import HeaderHero from '$lib/components/HeaderHero.svelte';
@@ -175,25 +176,43 @@
 
 {#snippet docLink(file: File)}
   <div class="labels">
-    <div class="left">
+    {#if mobile.current}
       <p>
         {#if query}
           {@html mark(file.label, query)}
         {:else}
           {file.label}
         {/if}
+
+        {#if file.language}
+          | {file.language.label}
+        {/if}
+
+        {#if file.category}
+          | {file.category.long || file.category.label}
+        {/if}
       </p>
-    </div>
+    {:else}
+      <div class="left">
+        <p>
+          {#if query}
+            {@html mark(file.label, query)}
+          {:else}
+            {file.label}
+          {/if}
+        </p>
+      </div>
 
-    <div class="right">
-      {#if file.category}
-        <p>{file.category.long || file.category.label}</p>
-      {/if}
+      <div class="right">
+        {#if file.language}
+          <p><small>{file.language.label}</small></p>
+        {/if}
 
-      {#if file.language}
-        <p>{file.language.label}</p>
-      {/if}
-    </div>
+        {#if file.category}
+          <p><small>{file.category.long || file.category.label}</small></p>
+        {/if}
+      </div>
+    {/if}
   </div>
 
   <div class="icon">
@@ -205,12 +224,12 @@
 
 <section id="search">
   <div class="liner">
-    <h2 class="h2">{m.document_search_h2()}</h2>
+    <h2 class={mobile.current ? 'label' : 'h2'}>{m.document_search_h2()}</h2>
 
     <div class="fields">
       <div class="filter">
         <TextInput
-          size="large"
+          size={mobile.current ? 'medium' : 'large'}
           theme="grey-border"
           icon="search"
           onKeyUp={(e) => (query = e.currentTarget.value)}
@@ -303,50 +322,154 @@
 
   .liner {
     width: 100%;
-    max-width: 800px;
     margin: 0 auto;
+    @include widescreen {
+      max-width: 800px;
+    }
+    @include desktop {
+      max-width: vw(800px);
+    }
   }
 
   #search {
-    padding: 100px 0;
-
     .liner {
       display: flex;
       flex-direction: column;
-      gap: 30px;
+      @include widescreen {
+        padding-top: 80px;
+        gap: 30px;
+      }
+      @include desktop {
+        padding-top: vw(80px);
+        gap: vw(30px);
+      }
+      @include tablet {
+        gap: 0;
+      }
+      @include mobile {
+        gap: 0;
+      }
+    }
+
+    h2 {
+      @include tablet {
+        padding: 5vw;
+      }
+      @include mobile {
+        padding: 10vw 5vw 2vw;
+      }
     }
 
     .fields {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+
+      @include widescreen {
+        gap: 10px;
+      }
+      @include desktop {
+        gap: vw(10px);
+      }
+      @include tablet {
+        padding: 0 5vw 5vw;
+        gap: 2vw;
+      }
+      @include mobile {
+        padding: 0 5vw 5vw;
+        gap: 0;
+      }
+
       .filter {
         display: flex;
-        min-height: 36px;
+        @include widescreen {
+          min-height: 36px;
+        }
+        @include desktop {
+          min-height: vw(36px);
+        }
+        @include tablet {
+          flex-direction: column;
+        }
+        @include mobile {
+          flex-direction: column;
+        }
         &:first-child {
-          margin-bottom: 20px;
+          @include widescreen {
+            margin-bottom: 20px;
+          }
+          @include desktop {
+            margin-bottom: vw(20px);
+          }
         }
         h3 {
-          width: 90px;
-          flex-shrink: 0;
-          line-height: 35px;
+          @include widescreen {
+            width: 90px;
+            line-height: 35px;
+            flex-shrink: 0;
+          }
+          @include desktop {
+            width: vw(90px);
+            line-height: vw(35px);
+            flex-shrink: 0;
+          }
+          @include tablet {
+            padding: 0 0 1vw;
+          }
+          @include mobile {
+            padding: 5vw 0 2vw;
+          }
         }
       }
     }
 
     .results {
       background-color: var(--grey-0);
-      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      @include widescreen {
+        gap: 20px;
+        padding: 20px;
+      }
+      @include desktop {
+        gap: vw(20px);
+        padding: vw(20px);
+      }
+      @include tablet {
+        padding-bottom: 2vw;
+      }
+      @include mobile {
+        padding-bottom: 2vw;
+      }
       p.count {
         line-height: 100%;
+        @include widescreen {
+        }
+        @include desktop {
+        }
+        @include tablet {
+          padding: 3vw 5vw 1vw;
+        }
+        @include mobile {
+          padding: 5vw 5vw 3vw;
+        }
       }
       .documents {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        @include widescreen {
+          gap: 10px;
+        }
+        @include desktop {
+          gap: vw(10px);
+        }
+        @include tablet {
+          gap: 1vw;
+          padding: 2vw;
+        }
+        @include mobile {
+          gap: 2vw;
+          padding: 2vw;
+        }
         .document {
           display: flex;
           align-items: stretch;
@@ -373,28 +496,50 @@
             background-color: white;
             border: 1px solid var(--grey-2);
             border-right: 0;
-            border-radius: 3px 0 0 3px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 20px;
             box-sizing: border-box;
             width: 100%;
-            min-height: 50px;
             transition: box-shadow 400ms var(--ease-out-expo);
-            .left {
-              display: flex;
-              gap: 12px;
+            text-align: left;
+
+            @include widescreen {
+              min-height: 50px;
+              padding: 10px 20px;
+              border-radius: 3px 0 0 3px;
+              justify-content: space-between;
               align-items: center;
-              p {
-                font-size: 16px;
-                margin: 0;
-              }
             }
+            @include desktop {
+              min-height: vw(50px);
+              padding: vw(10px) vw(20px);
+              border-radius: vw(3px) 0 0 vw(3px);
+              justify-content: space-between;
+              align-items: center;
+            }
+            @include tablet {
+              justify-content: space-between;
+              align-items: center;
+              padding: 2vw 3vw;
+              border-radius: 0.5vw 0 0 0.5vw;
+            }
+            @include mobile {
+              flex-direction: column;
+              padding: 2vw 3vw;
+              border-radius: 1vw 0 0 1vw;
+            }
+
             .right {
               display: flex;
               align-items: center;
-              gap: 20px;
+              @include widescreen {
+                gap: 20px;
+              }
+              @include desktop {
+                gap: vw(20px);
+              }
+              @include tablet {
+                gap: 1vw;
+              }
               p {
                 font-size: 15px;
                 color: var(--grey-5);
@@ -404,14 +549,28 @@
           }
 
           .icon {
-            width: 50px;
             background-color: var(--green-1);
             border: 1px solid var(--green-2);
-            border-radius: 0 5px 5px 0;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-shrink: 0;
+            @include widescreen {
+              width: 50px;
+              border-radius: 0 5px 5px 0;
+            }
+            @include desktop {
+              width: vw(50px);
+              border-radius: 0 vw(5px) vw(5px) 0;
+            }
+            @include tablet {
+              width: 6vw;
+              border-radius: 0 0.5vw 0.5vw 0;
+            }
+            @include mobile {
+              width: 10vw;
+              border-radius: 0 1vw 1vw 0;
+            }
           }
         }
       }
@@ -423,7 +582,18 @@
   }
 
   #request {
-    padding: 0 0 100px;
+    @include widescreen {
+      padding: 80px 0 100px;
+    }
+    @include desktop {
+      padding: vw(80px) 0 vw(100px);
+    }
+    @include tablet {
+      padding: 10vw 5vw;
+    }
+    @include mobile {
+      padding: 30vw 5vw;
+    }
     h2 {
       line-height: 100%;
     }

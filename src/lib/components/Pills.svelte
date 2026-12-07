@@ -64,7 +64,7 @@
       gap: 0.75vw;
     }
     @include mobile {
-      gap: 3vw;
+      gap: 1vw;
     }
     &.horizontal {
       flex-direction: row;
@@ -90,23 +90,26 @@
     color: var(--grey-7);
     transition: background-color 400ms var(--ease-out-expo);
     display: flex;
-    gap: 5px;
     @include widescreen {
+      gap: 5px;
       font-size: 16px;
       border-radius: 18px;
       padding: 8px 12px;
     }
     @include desktop {
+      gap: vw(5px);
       font-size: vw(16px);
       border-radius: vw(18px);
       padding: vw(8px) vw(12px);
     }
     @include tablet {
+      gap: 10vw; // TODO
       font-size: vw-tablet(16px);
       border-radius: vw-tablet(18px);
       padding: vw-tablet(8px) vw-tablet(12px);
     }
     @include mobile {
+      gap: 10vw; // TODO
       font-size: vw-mobile(16px);
       border-radius: vw-mobile(18px);
       padding: vw-mobile(8px) vw-mobile(12px);
