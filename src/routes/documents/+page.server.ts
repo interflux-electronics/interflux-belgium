@@ -1,13 +1,15 @@
-import { normalizeJsonApi, getJson } from '$lib/helpers';
-import { getOptions } from '$lib/state/headers.svelte';
+import { api } from '$lib/helpers/api';
 import type { PageServerLoad } from './$types';
+import type { Document, Product } from '$lib/types';
 
-export const load: PageServerLoad = async ({ fetch }) => {
+export const load: PageServerLoad = async ({ parent, fetch }) => {
+  await parent();
+
   console.log('⛵️ /documents');
 
   const [documents, products] = await Promise.all([
-    fetch(`/api/v1/public/documents`, getOptions).then(getJson).then(normalizeJsonApi),
-    fetch(`/api/v1/public/products`, getOptions).then(getJson).then(normalizeJsonApi)
+    api(fetch).get<Document[]>(`/v1/public/documents`),
+    api(fetch).get<Product[]>(`/v1/public/products`)
   ]);
 
   console.log('✅ /documents', documents.length, products.length);
@@ -15,6 +17,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
   return {
     documents,
     products,
+    page: { id: 'documents' },
     header: { theme: 'blue overlap' }
   };
 };

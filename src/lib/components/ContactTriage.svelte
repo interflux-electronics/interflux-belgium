@@ -10,7 +10,7 @@
   import { api } from '$lib/helpers/api';
   import { PUBLIC_CDN_HOST } from '$env/static/public';
   import type { Option } from '$lib/components/Pills.svelte';
-  import type { Country, Document, CompanyMarket } from '$lib/types';
+  import type { Country, Document, CompanyMarket, Language } from '$lib/types';
 
   interface Props {
     isLoading: boolean;
