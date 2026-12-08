@@ -19,9 +19,18 @@
 
   let query: string | '' = $state('');
 
+  let extendedCompanies = $derived.by(() => {
+    return companies.map((company: Company) => {
+      const slug = company.businessName.replace(/\(|\)|®|,|\.|\//g, '').replace(/\s/g, '-');
+      const publicMembers = chain(company.publicMembers).sortBy('rankAmongMembers').toArray();
+
+      return { ...company, slug, publicMembers };
+    });
+  });
+
   let sortedCompanies = $derived.by(() => {
-    const withRank = chain(companies).filterBy('order').sortBy('order'); // TODO: review
-    const without = chain(companies).rejectBy('order').sortBy('businessName'); // TODO: review
+    const withRank = chain(extendedCompanies).filterBy('order').sortBy('order'); // TODO: review
+    const without = chain(extendedCompanies).rejectBy('order').sortBy('businessName'); // TODO: review
 
     return [...withRank, ...without];
   });

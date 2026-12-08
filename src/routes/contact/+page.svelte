@@ -47,7 +47,7 @@
   </div>
 </section>
 
-<ContactTriage {isLoading} />
+<ContactTriage {isLoading} {companies} />
 
 <ContactSearch {isLoading} {companies} />
 

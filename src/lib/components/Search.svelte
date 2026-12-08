@@ -1,27 +1,17 @@
 <script lang="ts">
   import { m } from '$lib/paraglide/messages';
+  import { api } from '$lib/helpers/api';
   import TextInput from './TextInput.svelte';
-  import type { CountryData, DocumentData } from '$lib/types';
-  // import type { Snippet } from 'svelte';
-  // import { sortBy } from '$lib/helpers';
-
-  export type SearchResult = CountryData | DocumentData;
 
   interface Props {
-    resource: 'country' | 'document';
-    onSelect: (result: SearchResult | undefined) => void;
+    size: 'medium' | 'large';
+    apiPath: string;
+    labelKey: string;
+    onSelect: (result: any) => void;
     minKeyStrokes?: number;
-    // theme?: string;
-    // children?: Snippet;
   }
 
-  let {
-    resource,
-    onSelect,
-    minKeyStrokes = 1
-    // theme = 'primary',
-    // children
-  }: Props = $props();
+  let { size = 'large', apiPath, labelKey, onSelect, minKeyStrokes = 1 }: Props = $props();
 
   // the outer most HTML element
   // used for for accessing <input> within
@@ -31,36 +21,14 @@
 
   let focus: boolean = $state(false);
   let hover: boolean = $state(false);
-  // let status: 'idle' | 'warning' | 'error' | 'saving' | 'dirty' = $state('idle');
 
-  let classes = $derived(
-    [
-      hover ? 'hover' : 'no-hover',
-      focus ? 'focus' : 'no-focus'
-      // status,
-      // theme,
-    ].join(' ')
-  );
-
-  const RESOURCES = {
-    country: {
-      filter: 'name-english',
-      apiPath: '/v1/public/countries'
-    },
-    document: {
-      filter: 'name',
-      apiPath: '/v1/public/documents'
-    }
-  };
-
-  let filter = $derived(RESOURCES[resource]?.filter);
-  let apiPath = $derived(RESOURCES[resource]?.apiPath);
+  let classes = $derived([hover ? 'hover' : 'no-hover', focus ? 'focus' : 'no-focus'].join(' '));
 
   let query: string | '' = $state('');
   let mostRecentQuery: string | '' = $state('');
   let isSearching: boolean = $state(false);
   let hasError: boolean = $state(false);
-  let resultsForQuery: CountryData[] | DocumentData[] = $state([]);
+  let resultsForQuery: any[] = $state([]);
   let resultsCount = $derived(resultsForQuery.length);
   let showResults = $derived(query.length >= minKeyStrokes);
 
@@ -80,7 +48,7 @@
     return resultsForQuery.map((result: SearchResult, i) => {
       return {
         result,
-        label: result.attributes[filter],
+        label: result[labelKey],
         classes: i === highlight ? 'highlight' : 'idle',
         shown: i >= rangeMin && i < rangeMax
       };
@@ -244,24 +212,23 @@
     // !~    does not match regex, case sensitive
     // !~*   does not match regex, case insensitive
     //
-    const url = `/api/${apiPath}?filter[${filter}]=~*${q}`;
+    const url = `${apiPath}?filter[${labelKey}]=~*${q}`;
 
-    // Fetch data
-    const response = await fetch(url);
+    let data;
 
-    if (response.status != 200) {
-      hasError = true;
+    try {
+      data = await api(fetch).get<SearchResult[]>(url);
+    } catch (error) {
       console.error('❌ search failed');
+      console.error(error);
+      hasError = true;
       return;
     }
-
-    const json = await response.json();
-    const data = json.data;
 
     // Here we sort results that start with the query to the top and the rest below.
     // Both groups are sorted alphabetically before being merged into one array.
     const startsWith = (result: SearchResult, include = true) => {
-      const value = result.attributes[filter]?.toLowerCase();
+      const value = result[labelKey]?.toLowerCase();
       const bool = value.startsWith(q.toLowerCase());
 
       return include ? bool : !bool;
@@ -310,7 +277,7 @@
     <TextInput
       type="search"
       icon="search"
-      size="large"
+      {size}
       theme="grey-border"
       {onFocus}
       {onBlur}

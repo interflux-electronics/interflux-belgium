@@ -2,8 +2,8 @@ import type { Icon } from '$lib/components/Svg.svelte';
 
 export interface Country {
   id: string;
-  nameNative: string;
-  nameEnglish: string;
+  nameNative?: string;
+  nameEnglish?: string;
 }
 
 export interface Category {
@@ -140,37 +140,6 @@ export interface DocumentCategory {
   id: string;
 }
 
-interface JsonApiResource<Attributes = Record<string, unknown>> {
-  id: string;
-  type: string;
-  attributes: Attributes;
-}
-
-interface CountryAttributes {
-  'name-english': string;
-  'name-native': string;
-  latitude: string;
-  longitude: string;
-}
-
-interface CompanyAttributes {
-  'business-name': string;
-  order: number;
-  'public-members': string;
-}
-
-interface DocumentAttributes {
-  name: string;
-  path: string;
-  variations: string;
-}
-
-export type CountryData = JsonApiResource<CountryAttributes>;
-export type DocumentData = JsonApiResource<DocumentAttributes>;
-export type CompanyData = JsonApiResource<CompanyAttributes>;
-
-// After JSON API normalisation
-
 export interface Person {
   id: string;
   fullName: string;
@@ -186,6 +155,15 @@ export interface CompanyMember {
   person: Person;
 }
 
+export interface CompanyMarket {
+  id: string;
+  rankAmongCompanies: number;
+  rankAmongCountries: number;
+  companyIsRecommended: boolean;
+  company: Company;
+  country: Country;
+}
+
 export interface Company {
   id: string;
   slug: string;
@@ -193,6 +171,7 @@ export interface Company {
   order: number;
   country: Country;
   publicMembers: CompanyMember[];
+  companyMarkets: CompanyMarket[];
 }
 
 export interface Device {

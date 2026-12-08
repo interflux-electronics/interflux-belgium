@@ -14,6 +14,7 @@
     'email',
     'error',
     'expand',
+    'file',
     'file-certificate',
     'file-medical',
     'file-spreadsheet',
@@ -177,6 +178,13 @@
     <path
       d="M14.3 2.3L11.41 5.17L12.83 6.59L15.7 3.7L18 6V0H12L14.3 2.3ZM6 0H0V6L2.3 3.7L5.17 6.59L6.59 5.17L3.7 2.3L6 0ZM5.17 11.41L2.3 14.3L0 12V18H6L3.7 15.7L6.59 12.83L5.17 11.41ZM12.83 11.41L11.41 12.83L14.3 15.7L12 18H18V12L15.7 14.3L12.83 11.41Z"
       fill="white"
+    ></path>
+  </svg>
+{:else if name === 'file'}
+  <svg class="file" width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path
+      d="M14 2H6C4.9 2 4.01 2.9 4.01 4L4 20C4 21.1 4.89 22 5.99 22H18C19.1 22 20 21.1 20 20V8L14 2ZM6 20V4H13V9H18V20H6Z"
+      fill="#323232"
     ></path>
   </svg>
 {:else if name === 'file-certificate'}

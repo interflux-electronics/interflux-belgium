@@ -1,19 +1,24 @@
 <script lang="ts">
   import { m } from '$lib/paraglide/messages';
+  import chain from '$lib/helpers/chain';
   import Pills from '$lib/components/Pills.svelte';
   import Search from '$lib/components/Search.svelte';
   import Svg from '$lib/components/Svg.svelte';
+  import Link from '$lib/components/Link.svelte';
   import Button from '$lib/components/Button.svelte';
   import Flag from '$lib/components/Flag.svelte';
-  import { browser } from '$app/environment';
+  import { api } from '$lib/helpers/api';
+  import { PUBLIC_CDN_HOST } from '$env/static/public';
   import type { Option } from '$lib/components/Pills.svelte';
-  import type { CountryData, DocumentData, Company } from '$lib/types';
+  import type { Country, Document, CompanyMarket } from '$lib/types';
 
   interface Props {
     isLoading: boolean;
   }
 
-  let { isLoading }: Props = $props();
+  let { isLoading = false }: Props = $props();
+
+  // 1. Select your intention
 
   let intention: Option | undefined = $state(undefined);
   let intentionOptions: Option[] = $derived.by(() => {
@@ -25,74 +30,121 @@
     ];
   });
 
-  let country: Option | undefined = $state(undefined);
+  // 2. Orders -> Select your country
 
-  let statusCompanies: 'idle' | 'fetching' | 'error' | 'done' = $state('idle');
-  let companiesForCountry: Company[] = $state([]);
+  let countrySelected: Country | undefined = $state(undefined);
+  let previouslySelectedCountries: Country[] = $state([]);
 
-  function onCountrySelect(result: CountryData) {
-    const option = { id: result.id, label: result.attributes['name-english'] };
-    const match = countryOptions.find((c) => c.id === result.id);
+  function onCountrySelect(country: Country) {
+    countrySelected = country;
 
-    country = option;
-
-    if (!match) {
-      countryOptions = [...countryOptions, option];
+    if (!previouslySelectedCountries.some((c) => c.id === country.id)) {
+      previouslySelectedCountries.push(country);
     }
+
+    fetchRecommendations();
   }
 
-  $effect(() => {
-    // Do not eagerly load during SSR to avoid API being hit 2x, but first hit remains unused
-    if (!browser) {
-      return;
-    }
+  function onCountryOptionSelect(option: Option | undefined) {
+    if (!option) return (countrySelected = undefined);
+    countrySelected = { id: option.id, nameEnglish: option.label };
+    fetchRecommendations();
+  }
 
-    if (country) {
-      fetchRecommendations();
-    } else {
-      statusCompanies = 'idle';
-    }
+  // TODO: add country of logged in user
+  // TODO: add countries for browser language
+  let countryOptions: Option[] = $derived.by(() => {
+    return previouslySelectedCountries.map((c) => {
+      return { id: c.id, label: c.nameEnglish };
+    });
   });
 
+  let countryOptionSelected: Option | undefined = $derived.by(() => {
+    const match = countryOptions.find((o) => o.id === countrySelected?.id);
+    if (match) return match;
+    return undefined;
+  });
+
+  // 3. Orders -> Country -> You see the companies to contact
+
+  let marketsFetchStatus: 'idle' | 'fetching' | 'error' | 'done' = $state('idle');
+  let marketsForCountry: CompanyMarket[] = $state([]);
+
   async function fetchRecommendations() {
-    if (!country) {
+    if (!countrySelected) {
       return;
     }
 
-    statusCompanies = 'fetching';
+    marketsFetchStatus = 'fetching';
 
-    const url = `/api/company-markets?filter[country-id]=${country.id}`;
+    const url = `/v1/public/company-markets?filter[country]=${countrySelected.id}&include=company,country`;
+
+    let companyMarkets: CompanyMarket[];
 
     try {
-      const response = await fetch(url);
-
-      if (response.status !== 200) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-
-      const json = await response.json();
-      const data = json.data;
-
-      companiesForCountry = data;
-      statusCompanies = 'done';
+      companyMarkets = await api(fetch).get<CompanyMarket[]>(url);
     } catch (error) {
-      console.error('❌ recommendation fetch failed:', error);
-      statusCompanies = 'error';
+      console.error('❌ recommendation fetch failed');
+      console.error(error);
+      marketsFetchStatus = 'error';
+      return;
     }
+
+    const top = chain(companyMarkets)
+      .filterBy('companyIsRecommended')
+      .sortBy('rankAmongCompanies')
+      .toArray();
+    const below = chain(companyMarkets)
+      .rejectBy('companyIsRecommended')
+      .sortBy('rankAmongCompanies')
+      .toArray();
+    const companyMarketsSorted: CompanyMarket[] = [...top, ...below];
+
+    marketsForCountry = companyMarketsSorted;
+
+    marketsFetchStatus = 'done';
   }
 
-  // List of all previously selected countries
-  // TODO: add country of logged in user
-  // TODO: add country of IP
-  // TODO: derived country from browser language
-  let countryOptions: Option[] = $state([]);
+  // 2. Documents -> Select SDS or other
 
-  let neededDocument: Option | undefined = $state(undefined);
+  let documentOptionSelected: Option | undefined = $state(undefined);
   let documentOptions: Option[] = $derived.by(() => {
     return [
       { id: 'sds', label: m.sds() },
       { id: 'other', label: m.something_else() }
     ];
+  });
+
+  // 2. Documents -> other -> search document
+
+  let documentSelected: Document | undefined = $state(undefined);
+
+  function onDocumentSelect(document: Document) {
+    documentSelected = document;
+  }
+
+  const languages: Language[] = [
+    { id: 'EN', label: m.english() },
+    { id: 'DE', label: m.german() },
+    { id: 'FR', label: m.french() },
+    { id: 'JA', label: m.japanese() }
+  ];
+
+  let documentVariations = $derived.by(() => {
+    const doc = documentSelected;
+
+    if (!doc) {
+      return [];
+    }
+
+    return doc.variations.split(',').map((v, i) => {
+      const id = i;
+      const language = languages.find((l) => l.id === v.split('.')[0]);
+      const label = `${doc.name} (${language.label})`;
+      const url = `${PUBLIC_CDN_HOST}/${doc.path}-${v}`;
+
+      return { id, label, url };
+    });
   });
 
   let foundDoc: Option | undefined = $state(undefined);
@@ -126,49 +178,63 @@
       <div class="step">
         <h3 class="h3">{m.triage_order_1()}</h3>
 
-        {#if !country}
-          <Search resource="country" onSelect={onCountrySelect} />
+        {#if !countrySelected}
+          <Search
+            size="medium"
+            apiPath="/v1/public/countries"
+            labelKey="nameEnglish"
+            onSelect={onCountrySelect}
+          />
         {/if}
 
-        {#if country}
+        {#if countryOptions}
           <Pills
             options={countryOptions}
-            selected={country}
-            onSelect={(option: Option | undefined) => (country = option)}
+            selected={countryOptionSelected}
+            onSelect={onCountryOptionSelect}
             layout="vertical"
           />
         {/if}
       </div>
 
-      {#if country}
+      {#if countrySelected}
         <div class="step">
-          {#if statusCompanies === 'error'}
+          {#if marketsFetchStatus === 'error'}
             <p>{m.search_error()}</p>
-          {:else if statusCompanies === 'fetching'}
+          {:else if marketsFetchStatus === 'fetching'}
             <p>{m.loading()}</p>
-          {:else if statusCompanies === 'done'}
-            <h3 class="h3">
-              {companiesForCountry.length === 1 ? m.triage_order_3() : m.triage_order_2()}
-            </h3>
+          {:else if marketsFetchStatus === 'done'}
+            {#if marketsForCountry.length > 0}
+              <h3 class="h3">
+                {marketsForCountry.length === 1 ? m.triage_order_3() : m.triage_order_2()}
+              </h3>
 
-            <ol class="companies">
-              {#each companiesForCountry as company (company.id)}
-                <li>
-                  <Flag country={company.country} />
-                  <p>
-                    <Button url="/contact/map/{company.slug}" label={company.businessName} />
-                  </p>
-                  {#if company.isRecommended}
-                    <p class="recommended">
-                      <Svg name="thumbs-up" />
-                      <span>
-                        {m.recommended()}
-                      </span>
+              <ol class="companies">
+                {#each marketsForCountry as market (market.id)}
+                  <li>
+                    <Flag country={market.company.country} />
+                    <p>
+                      <Button
+                        url="/contact/map/{market.company.slug}"
+                        label={market.company.businessName}
+                      />
                     </p>
-                  {/if}
-                </li>
-              {/each}
-            </ol>
+                    {#if market.companyIsRecommended}
+                      <p class="recommended">
+                        <Svg name="thumbs-up" />
+                        <span>
+                          {m.recommended()}
+                        </span>
+                      </p>
+                    {/if}
+                  </li>
+                {/each}
+              </ol>
+            {:else}
+              <p class="p">
+                <a href="mailto:ask@interflux.com">ask@interflux.com</a>
+              </p>
+            {/if}
           {/if}
         </div>
       {/if}
@@ -198,13 +264,13 @@
 
         <Pills
           options={documentOptions}
-          selected={neededDocument}
-          onSelect={(option: Option | undefined) => (neededDocument = option)}
+          selected={documentOptionSelected}
+          onSelect={(option: Option | undefined) => (documentOptionSelected = option)}
           layout="vertical"
         />
       </div>
 
-      {#if neededDocument?.id === 'sds'}
+      {#if documentOptionSelected?.id === 'sds'}
         <div class="step">
           <h3 class="h3">{m.triage_doc_2()}</h3>
           <p>
@@ -213,35 +279,27 @@
         </div>
       {/if}
 
-      {#if neededDocument?.id === 'other'}
+      {#if documentOptionSelected?.id === 'other'}
         <div class="step">
           <h3 class="h3">{m.triage_doc_3()}</h3>
 
-          <!-- <TextInput
-          theme="large grey-border"
-          icon="search"
-          onKeyUp={(e) => (query = e.currentTarget.value)}
-        /> -->
+          <Search
+            size="medium"
+            apiPath="/v1/public/documents"
+            labelKey="name"
+            onSelect={onDocumentSelect}
+          />
 
-          <!-- <Search
-          @value={document}
-          @onSelect={onDocumentSelect}
-          @searchModel='document'
-          @searchLabel='name'
-          @searchFilter='name'
-          @minKeyStrokes='1'
-        /> -->
-
-          <!-- {#if this.document}
-          <div class='links'>
-            {{#each this.document.files as |file|}
-              <p class='p'>
-                <Svg::File />
-                <Link @url={{file.url} @label={{file.language} />
-              </p>
-            {{/each}
-          </div>
-        {/if} -->
+          {#if documentSelected}
+            <div class="links">
+              {#each documentVariations as doc (doc.id)}
+                <p class="p">
+                  <Svg name="file" />
+                  <Link url={doc.url} label={doc.label} />
+                </p>
+              {/each}
+            </div>
+          {/if}
 
           <Pills
             options={yesNoOptions}
@@ -323,8 +381,8 @@
         margin-bottom: vw-mobile(32px);
       }
     }
-    h3 + .search,
     h3 + ol,
+    h3 + :global(.search),
     h3 + :global(.pills) {
       @include widescreen {
         margin-top: 20px;
@@ -357,22 +415,25 @@
         margin-left: vw-mobile(18px);
       }
     }
-    p + p,
-    h3 + p,
-    .search + .pills {
-      @include widescreen {
-        margin-top: 18px;
-      }
-      @include desktop {
-        margin-top: vw(18px);
-      }
-      @include tablet {
-        margin-top: vw-tablet(18px);
-      }
-      @include mobile {
-        margin-top: vw-mobile(18px);
+    :global {
+      p + p,
+      h3 + p,
+      .search + .pills {
+        @include widescreen {
+          margin-top: 18px;
+        }
+        @include desktop {
+          margin-top: vw(18px);
+        }
+        @include tablet {
+          margin-top: vw-tablet(18px);
+        }
+        @include mobile {
+          margin-top: vw-mobile(18px);
+        }
       }
     }
+
     .step + .step {
       @include dashed-line-on-top;
       @include widescreen {
@@ -454,110 +515,44 @@
             padding: 0 vw-mobile(10px);
             gap: vw-mobile(8px);
           }
-          svg {
-            height: auto;
-            @include widescreen {
-              width: 15px;
-            }
-            @include desktop {
-              width: vw(15px);
-            }
-            @include tablet {
-              width: vw-tablet(15px);
-            }
-            @include mobile {
-              width: vw-mobile(15px);
-            }
-            [fill] {
-              fill: white;
+          :global {
+            svg {
+              height: auto;
+              @include widescreen {
+                width: 15px;
+              }
+              @include desktop {
+                width: vw(15px);
+              }
+              @include tablet {
+                width: vw-tablet(15px);
+              }
+              @include mobile {
+                width: vw-mobile(15px);
+              }
+              [fill] {
+                fill: white;
+              }
             }
           }
         }
       }
     }
-    .links {
-      display: flex;
-      flex-direction: column;
-      border: 1px dashed var(--grey-1);
-      @include widescreen {
-        padding: 20px 24px;
-        margin: 30px 0;
-      }
-      @include desktop {
-        padding: vw(20px) vw(24px);
-        margin: vw(30px) 0;
-      }
-      @include tablet {
-        padding: vw-tablet(20px) vw-tablet(24px);
-        margin: vw-tablet(30px) 0;
-      }
-      @include mobile {
-        padding: vw-mobile(20px) vw-mobile(24px);
-        margin: vw-mobile(30px) 0;
-      }
-      p {
-        display: flex;
-        align-items: center;
-        @include widescreen {
-          gap: 8px;
-        }
-        @include desktop {
-          gap: vw(8px);
-        }
-        @include tablet {
-          gap: vw-mobile(8px);
-        }
-        @include mobile {
-          gap: vw-tablet(8px);
-        }
-      }
-      p + p {
-        margin-top: 6px;
-        @include widescreen {
-          margin-top: 6px;
-        }
-        @include desktop {
-          margin-top: vw(6px);
-        }
-        @include tablet {
-          margin-top: vw-mobile(6px);
-        }
-        @include mobile {
-          margin-top: vw-tablet(6px);
-        }
-      }
-      svg {
-        height: auto;
-        @include widescreen {
-          width: 18px;
-        }
-        @include desktop {
-          width: vw(18px);
-        }
-        @include tablet {
-          width: vw-mobile(18px);
-        }
-        @include mobile {
-          width: vw-tablet(18px);
-        }
-        [fill] {
-          fill: var(--grey-7);
-        }
-      }
-    }
-    .search {
-      .wrapper {
-        @include widescreen {
-          width: 300px;
-        }
-        @include desktop {
-          width: vw(300px);
-        }
-        @include tablet {
-          width: vw-tablet(300px);
-        }
-        @include mobile {
-          width: 100%;
+    :global {
+      .search {
+        .wrapper {
+          @include widescreen {
+            width: 300px;
+          }
+          @include desktop {
+            width: vw(300px);
+          }
+          @include tablet {
+            width: vw-tablet(300px);
+          }
+          @include mobile {
+            width: 100%;
+          }
         }
       }
     }
