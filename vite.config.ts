@@ -26,7 +26,32 @@ export default defineConfig({
       adapter: adapter()
     }),
     devtoolsJson(),
-    paraglideVitePlugin({ project: './project.inlang', outdir: './src/lib/paraglide' })
+    paraglideVitePlugin({
+      project: './project.inlang',
+      outdir: './src/lib/paraglide',
+      strategy: ['url', 'baseLocale'],
+      urlPatterns: [
+        {
+          pattern: 'http://localhost::port?/:path(.*)?',
+          localized: [
+            ['de', 'http://localhost::port?/de/:path(.*)?'],
+            ['fr', 'http://localhost::port?/fr/:path(.*)?'],
+            ['es', 'http://localhost::port?/es/:path(.*)?'],
+            ['nl', 'http://localhost::port?/nl/:path(.*)?'],
+            ['en', 'http://localhost::port?/:path(.*)?']
+          ]
+        },
+        {
+          pattern: 'https://interflux.com/:path(.*)?',
+          localized: [
+            ['en', 'https://interflux.com/:path(.*)?'],
+            ['de', 'https://interflux.de/:path(.*)?'],
+            ['fr', 'https://interflux.fr/:path(.*)?'],
+            ['es', 'https://interflux.es/:path(.*)?']
+          ]
+        }
+      ]
+    })
   ],
 
   // In development, use Vite to proxy API requests to port 3000
