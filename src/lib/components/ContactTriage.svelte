@@ -538,6 +538,80 @@
         }
       }
     }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      border: 1px dashed var(--grey-1);
+      @include widescreen {
+        padding: 20px 24px;
+        margin: 30px 0;
+      }
+      @include desktop {
+        padding: vw(20px) vw(24px);
+        margin: vw(30px) 0;
+      }
+      @include tablet {
+        padding: vw-tablet(20px) vw-tablet(24px);
+        margin: vw-tablet(30px) 0;
+      }
+      @include mobile {
+        padding: vw-mobile(20px) vw-mobile(24px);
+        margin: vw-mobile(30px) 0;
+      }
+      p {
+        display: flex;
+        align-items: center;
+        @include widescreen {
+          gap: 8px;
+        }
+        @include desktop {
+          gap: vw(8px);
+        }
+        @include tablet {
+          gap: vw-mobile(8px);
+        }
+        @include mobile {
+          gap: vw-tablet(8px);
+        }
+      }
+      p + p {
+        margin-top: 6px;
+        @include widescreen {
+          margin-top: 6px;
+        }
+        @include desktop {
+          margin-top: vw(6px);
+        }
+        @include tablet {
+          margin-top: vw-mobile(6px);
+        }
+        @include mobile {
+          margin-top: vw-tablet(6px);
+        }
+      }
+      :global {
+        svg {
+          height: auto;
+          @include widescreen {
+            width: 18px;
+          }
+          @include desktop {
+            width: vw(18px);
+          }
+          @include tablet {
+            width: vw-mobile(18px);
+          }
+          @include mobile {
+            width: vw-tablet(18px);
+          }
+          [fill] {
+            fill: var(--grey-7);
+          }
+        }
+      }
+    }
+
     :global {
       .search {
         .wrapper {
