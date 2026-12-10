@@ -219,17 +219,6 @@
     // The same applies to the WebGL context and window listeners of Mapbox.
     map?.remove();
   });
-
-  // @action
-  // onMarkerClick(company, event) {
-  //   this.centerOnCompanyAndZoomIn(company);
-  //   this.router.transitionTo('partners.map', {
-  //     queryParams: { show: company.slug }
-  //   });
-
-  //   // Prevents map clicks from hiding the company before it showed.
-  //   event.stopPropagation();
-  // }
 </script>
 
 <section id="contact-map">

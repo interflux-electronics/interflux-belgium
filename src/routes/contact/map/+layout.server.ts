@@ -9,5 +9,5 @@ export const load: LayoutServerLoad = async ({ parent }) => {
 
   console.log('✅ /contact/map', companies.length);
 
-  return { companies, header: { theme: 'hidden' } };
+  return { companies, header: { theme: 'hidden' }, footer: { visible: false } };
 };
