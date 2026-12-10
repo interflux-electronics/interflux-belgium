@@ -78,7 +78,9 @@ export default defineConfig({
 
   // Make sure builds are not cached unnecessarily when git info changes
   build: {
-    sourcemap: true
+    sourcemap: true,
+    // mapbox-gl is ~1.8MB minified and loaded only on /contact/map
+    chunkSizeWarningLimit: 2000
   },
 
   // css: {

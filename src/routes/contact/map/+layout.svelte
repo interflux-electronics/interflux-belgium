@@ -6,7 +6,6 @@
   import Svg from '$lib/components/Svg.svelte';
   import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
   import MapMarker from '$lib/components/MapMarker.svelte';
-  import mapboxgl, { type Map } from 'mapbox-gl';
   import { m } from '$lib/paraglide/messages';
   import { PUBLIC_MAPBOX_ACCESS_TOKEN } from '$env/static/public';
   import { PUBLIC_CDN_HOST as cdnHost } from '$env/static/public';
@@ -17,6 +16,7 @@
   import { mount, unmount, onDestroy } from 'svelte';
   import type { LayoutProps } from './$types';
   import type { Company } from '$lib/types';
+  import type { Map } from 'mapbox-gl';
 
   type MarkerProps = { company: Company; active: boolean };
 
@@ -35,8 +35,10 @@
   // The Mapbox class instance we can interact with
   let map: Map | undefined;
 
-  // Boolean to prevent the map from being initated more than once
+  // Booleans to prevent the map from being initated more than once
+  let mapboxInitStarted = false;
   let mapboxReady = $state(false);
+  let mapDestroyed = false;
 
   // Whilst companies are beng loaded, show blurry map
   let loading = $derived(!companies);
@@ -74,10 +76,11 @@
     return [x, y];
   });
 
-  // Initiate Mapbox when ready and no more than ocne
+  // Initiate Mapbox when ready and no more than once
   $effect(() => {
-    if (companies && mapContainer && !mapboxReady) {
-      renderMap();
+    if (companies && mapContainer && !mapboxReady && !mapboxInitStarted) {
+      mapboxInitStarted = true;
+      void renderMap();
     }
   });
 
@@ -95,7 +98,13 @@
     }
   });
 
-  function renderMap() {
+  async function renderMap() {
+    const mapboxgl = (await import('mapbox-gl')).default;
+
+    if (mapDestroyed || !mapContainer) {
+      return;
+    }
+
     mapboxgl.accessToken = PUBLIC_MAPBOX_ACCESS_TOKEN;
 
     // Create a local insance of Mapbox
@@ -211,6 +220,8 @@
 
   // Teardown upon leaving /contact/map
   onDestroy(() => {
+    mapDestroyed = true;
+
     // These components were dynamically mounted and have a Svelte roote seperate from this layout.
     // That means, leaving /contact/map does not automatically tear them down as well.
     // Therefor we do this manually upon destroy.
