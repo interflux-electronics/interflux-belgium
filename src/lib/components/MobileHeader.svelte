@@ -213,6 +213,10 @@
         display: none;
       }
 
+      &.hidden {
+        display: none;
+      }
+
       &.expanded {
         nav {
           position: relative;
