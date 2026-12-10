@@ -83,7 +83,7 @@
   "low_melting_point_soldering_LMPA_Q": "Brasage à bas point de fusion – LMPA-Q",
   "machine_operators": "Opérateurs de machines",
   "many_documents": "{count} documents",
-  "many_years_experience": "Plus de 30 ans d'expérience sur le terrain",
+  "many_years_experience": "Plus de {years} ans d'expérience sur le terrain",
   "meet_interflux": "Rencontrez Interflux et ses partenaires à ...",
   "member_of_interflux_group": "Membre du [Groupe Interflux](https://interflux.group)",
   "new": "nouveau",

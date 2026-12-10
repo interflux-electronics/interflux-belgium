@@ -13,6 +13,8 @@
   let webinars: Webinar[] = $derived(data.webinars);
 
   let pastWebinars: Webinar[] = $derived(chain(webinars).rejectBy('isUpcoming').toArray());
+
+  let stevenYears = $derived(new Date().getFullYear() - 1999);
 </script>
 
 <HeaderHero h1={m.webinars()} theme="three" />
@@ -26,7 +28,7 @@
         <p>
           <span>Steven Teliszewski</span>
           <span>{m.coo_at_interflux()}</span>
-          <span>{m.many_years_experience()}</span>
+          <span>{m.many_years_experience({years: stevenYears})}</span>
         </p>
       </div>
 

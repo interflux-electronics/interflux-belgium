@@ -83,7 +83,7 @@
   "low_melting_point_soldering_LMPA_Q": "Soldadura de bajo punto de fusión – LMPA-Q",
   "machine_operators": "Operadores de máquinas",
   "many_documents": "{count} documentos",
-  "many_years_experience": "Más de 30 años de experiencia sobre el terreno",
+  "many_years_experience": "Más de {years} años de experiencia sobre el terreno",
   "meet_interflux": "Conozca a Interflux y sus socios en ...",
   "member_of_interflux_group": "Miembro del [Grupo Interflux](https://interflux.group)",
   "new": "nuevo",

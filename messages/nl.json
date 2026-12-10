@@ -83,7 +83,7 @@
   "low_melting_point_soldering_LMPA_Q": "Solderen met laag smeltpunt – LMPA-Q",
   "machine_operators": "Machinebedieners",
   "many_documents": "{count} documenten",
-  "many_years_experience": "30+ jaar praktijkervaring",
+  "many_years_experience": "{years}+ jaar praktijkervaring",
   "meet_interflux": "Ontmoet Interflux en partners op ...",
   "member_of_interflux_group": "Lid van de [Interflux Group](https://interflux.group)",
   "new": "nieuw",

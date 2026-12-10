@@ -83,7 +83,7 @@
   "low_melting_point_soldering_LMPA_Q": "Löten mit niedrigem Schmelzpunkt – LMPA-Q",
   "machine_operators": "Maschinenbediener",
   "many_documents": "{count} Dokumente",
-  "many_years_experience": "30+ Jahre Erfahrung in der Praxis",
+  "many_years_experience": "{years}+ Jahre Erfahrung in der Praxis",
   "meet_interflux": "Treffen Sie Interflux und Partner auf ...",
   "member_of_interflux_group": "Mitglied der [Interflux-Gruppe](https://interflux.group)",
   "new": "neu",
