@@ -168,6 +168,9 @@
         background-color: var(--green-3);
       }
     }
+    &.hidden {
+      display: none;
+    }
     &.overlap {
       @include widescreen {
         margin-bottom: -80px;

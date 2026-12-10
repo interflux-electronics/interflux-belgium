@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { PageProps } from './$types';
   import { HeaderHero } from '$lib/components';
   import { m } from '$lib/paraglide/messages';
   import Button from '$lib/components/Button.svelte';
   import ContactTriage from '$lib/components/ContactTriage.svelte';
   import ContactSearch from '$lib/components/ContactSearch.svelte';
   import { PUBLIC_CDN_HOST as cdnHost } from '$env/static/public';
+  import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
 
@@ -47,7 +47,7 @@
   </div>
 </section>
 
-<ContactTriage {isLoading} {companies} />
+<ContactTriage />
 
 <ContactSearch {isLoading} {companies} />
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Company } from './$types';
   import Button from '$lib/components/Button.svelte';
   import Svg from '$lib/components/Svg.svelte';
+  import type { Company } from '$lib/types';
 
   interface Props {
     company: Company;
@@ -12,10 +12,7 @@
 </script>
 
 <div id="marker-for-{company.slug}" class="icon">
-  <Button
-    url="/contact/map/{company.slug}"
-    theme="marker {active ? 'active' : 'idle'}"
-  >
+  <Button url="/contact/map/{company.slug}" theme="marker {active ? 'active' : 'idle'}">
     {#if company.isHeadquarter}
       <Svg name="map-marker-2" />
     {:else}

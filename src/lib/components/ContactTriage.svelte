@@ -12,12 +12,6 @@
   import type { Option } from '$lib/components/Pills.svelte';
   import type { Country, Document, CompanyMarket, Language } from '$lib/types';
 
-  interface Props {
-    isLoading: boolean;
-  }
-
-  let { isLoading = false }: Props = $props();
-
   // 1. Select your intention
 
   let intention: Option | undefined = $state(undefined);
@@ -162,16 +156,12 @@
 
     <div class="step">
       <h3 class="h3">{m.triage_2()}</h3>
-      {#if isLoading}
-        <p class="p">{m.loading()}</p>
-      {:else}
-        <Pills
-          options={intentionOptions}
-          selected={intention}
-          onSelect={(option: Option | undefined) => (intention = option)}
-          layout="vertical"
-        />
-      {/if}
+      <Pills
+        options={intentionOptions}
+        selected={intention}
+        onSelect={(option: Option | undefined) => (intention = option)}
+        layout="vertical"
+      />
     </div>
 
     {#if intention?.id === 'order'}

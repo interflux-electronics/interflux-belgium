@@ -151,7 +151,17 @@ export interface Person {
 export interface CompanyMember {
   id: string;
   title: string;
-  email: string;
+  email?: string;
+  phone?: string;
+  landline?: string;
+
+  publicEmail: boolean;
+  publicPhone: boolean;
+  publicLandline: boolean;
+
+  phoneForRobots?: string;
+  landlineForRobots?: string;
+
   person: Person;
 }
 
@@ -168,10 +178,33 @@ export interface Company {
   id: string;
   slug: string;
   businessName: string;
-  order: number;
-  country: Country;
-  publicMembers: CompanyMember[];
-  companyMarkets: CompanyMarket[];
+  country?: Country;
+  legalName?: string;
+  address?: string;
+  order?: number;
+  publicMembers?: CompanyMember[];
+  companyMarkets?: CompanyMarket[];
+  website?: string;
+  emailGeneral?: string;
+  emailSupport?: string;
+  emailOrders?: string;
+  emailAccounting?: string;
+  phone?: string;
+  landline?: string;
+  fax?: string;
+  description?: string;
+  longitude?: string;
+  latitude?: string;
+  coordinates?: { lon: number; lat: number };
+  websiteForRobots?: string;
+  websiteForHumans?: string;
+  phoneForRobots?: string;
+  phoneForHumans?: string;
+  faxForRobots?: string;
+  faxForHumans?: string;
+  hasOneEmail?: boolean;
+  hasMultipleContacts?: boolean;
+  isHeadquarter?: boolean;
 }
 
 export interface Device {

@@ -17,23 +17,14 @@
 
   let { companies = [], isLoading }: Props = $props();
 
-  let query: string | '' = $state('');
-
-  let extendedCompanies = $derived.by(() => {
-    return companies.map((company: Company) => {
-      const slug = company.businessName.replace(/\(|\)|®|,|\.|\//g, '').replace(/\s/g, '-');
-      const publicMembers = chain(company.publicMembers).sortBy('rankAmongMembers').toArray();
-
-      return { ...company, slug, publicMembers };
-    });
-  });
-
   let sortedCompanies = $derived.by(() => {
-    const withRank = chain(extendedCompanies).filterBy('order').sortBy('order'); // TODO: review
-    const without = chain(extendedCompanies).rejectBy('order').sortBy('businessName'); // TODO: review
+    const withRank = chain(companies).filterBy('order').sortBy('order'); // TODO: review
+    const without = chain(companies).rejectBy('order').sortBy('businessName'); // TODO: review
 
     return [...withRank, ...without];
   });
+
+  let query: string | '' = $state('');
 
   let filteredCompanies = $derived.by(() => {
     let arr = sortedCompanies;
@@ -87,8 +78,6 @@
 
       <ul class="companies">
         {#each filteredCompanies as company (company.id)}
-          {@const country = company.country}
-
           <li>
             <a href={resolve(`/contact/map/${company.slug}`)}>
               <div class="company">
@@ -97,43 +86,47 @@
                 </h3>
               </div>
 
-              <div class="country">
-                <Flag {country} />
-                <!-- TODO: translate -->
-                <p>
-                  {@html mark(country.nameEnglish, query)}
-                </p>
-              </div>
+              {#if company.country}
+                <div class="country">
+                  <Flag country={company.country} />
+                  <!-- TODO: translate -->
+                  <p>
+                    {@html mark(company.country.nameEnglish, query)}
+                  </p>
+                </div>
+              {/if}
 
-              <div class="members">
-                <ul>
-                  {#each company.publicMembers.slice(0, 3) as member (member.id)}
-                    {@const person = member.person}
+              {#if company.publicMembers}
+                <div class="members">
+                  <ul>
+                    {#each company.publicMembers.slice(0, 3) as member (member.id)}
+                      {@const person = member.person}
 
-                    <li>
-                      <div class="avatar">
-                        {#if person.avatarPath}
-                          <ResponsiveImage
-                            path={person.avatarPath}
-                            variations={person.avatarVariations}
-                            alt={person.avatarAlt}
-                          />
-                        {:else}
-                          <img
-                            src="{cdnHost}/images/public/no-avatar.svg"
-                            aria-hidden="true"
-                            width="27"
-                            height="27"
-                            alt={person.fullName}
-                          />
-                        {/if}
-                      </div>
+                      <li>
+                        <div class="avatar">
+                          {#if person.avatarPath}
+                            <ResponsiveImage
+                              path={person.avatarPath}
+                              variations={person.avatarVariations}
+                              alt={person.avatarAlt}
+                            />
+                          {:else}
+                            <img
+                              src="{cdnHost}/images/public/no-avatar.svg"
+                              aria-hidden="true"
+                              width="27"
+                              height="27"
+                              alt={person.fullName}
+                            />
+                          {/if}
+                        </div>
 
-                      <p>{@html mark(person.fullName, query)}</p>
-                    </li>
-                  {/each}
-                </ul>
-              </div>
+                        <p>{@html mark(person.fullName, query)}</p>
+                      </li>
+                    {/each}
+                  </ul>
+                </div>
+              {/if}
 
               <div class="arrow">
                 <Svg name="arrow-right" />

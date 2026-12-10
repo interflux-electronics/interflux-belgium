@@ -1,6 +1,6 @@
-import type { LayoutLoad } from './$types';
+import type { LayoutServerLoad } from './$types';
 
-export const load: LayoutLoad = async ({ parent }) => {
+export const load: LayoutServerLoad = async ({ parent }) => {
   const parentData = await parent();
 
   console.log('⛵️ /contact/map');
@@ -9,5 +9,5 @@ export const load: LayoutLoad = async ({ parent }) => {
 
   console.log('✅ /contact/map', companies.length);
 
-  return { companies };
+  return { companies, header: { theme: 'hidden' } };
 };

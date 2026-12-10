@@ -107,11 +107,12 @@
     isLoading = false;
   }
 
-  $effect(() => {
-    if (variationsWithSize.length < 1) {
-      console.warn(`⚠️ no sizes for ${closestURL}`);
-    }
-  });
+  // For debugging only
+  // $effect(() => {
+  //   if (variationsWithSize.length < 1) {
+  //     console.warn(`⚠️ no sizes for ${closestURL}`);
+  //   }
+  // });
 </script>
 
 {#if path}
