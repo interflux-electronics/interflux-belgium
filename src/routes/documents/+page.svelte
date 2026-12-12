@@ -5,6 +5,7 @@
   import chain from '$lib/helpers/chain';
   import { m } from '$lib/paraglide/messages';
   import { mobile } from '$lib/state/media.svelte';
+  import { getLanguages } from '$lib/helpers/getLanguages';
 
   import Svg from '$lib/components/Svg.svelte';
   import HeaderHero from '$lib/components/HeaderHero.svelte';
@@ -22,8 +23,6 @@
   let documents: Document[] = $derived(data.documents);
   let products: Product[] = $derived(data.products);
 
-  console.log('✅ /documents', documents.length, products.length);
-
   const categories: Category[] = [
     { id: 'TD', label: 'TD', long: m.td(), icon: 'file-spreadsheet' },
     { id: 'SDS', label: 'SDS', long: m.sds(), icon: 'file-medical' },
@@ -35,12 +34,7 @@
     { id: 'presentations', label: m.presentation(), icon: 'presentation' }
   ];
 
-  const languages: Language[] = [
-    { id: 'EN', label: m.english() },
-    { id: 'DE', label: m.german() },
-    { id: 'FR', label: m.french() },
-    { id: 'JA', label: m.japanese() }
-  ];
+  const languages: Language[] = getLanguages();
 
   // The filters as set by the users
   let query: string | undefined = $state(undefined);
@@ -58,7 +52,7 @@
     const sds = categories.find((c) => c.id === 'SDS');
     const reach = categories.find((c) => c.id === 'REACH');
 
-    const list = data.documents
+    const list = documents
       .map((doc: Document) => {
         return doc.variations.split(',').map((ext: string) => {
           let language = languages.find((l) => l.id === ext.split('.')[0]);
@@ -78,7 +72,7 @@
       })
       .flat();
 
-    data.products.forEach((p: Product) => {
+    products.forEach((p: Product) => {
       list.push({
         id: p.id,
         label: `SDS ${p.name}`,
