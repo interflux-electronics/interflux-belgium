@@ -90,19 +90,12 @@ const convertInlineElements = (str: string) => {
   html = html.replace(/\*{1}([^*]+)\*{1}/g, '<em>$1</em>');
 
   // Wrap [hyperlinks](https://wikipedia.com) with <a>
-  const links = html.match(/\[.*?\]\(.*?\)/g);
-  if (links != null && links.length > 0) {
-    links.forEach((hyper) => {
-      const text = hyper.match(/\[(.*?)\]/)[1];
-      const url = hyper.match(/\((.*?)\)/)[1];
-
-      const result = url.startsWith('http')
-        ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`
-        : `<a href="${url}">${text}</a>`;
-
-      html = html.replace(hyper, result);
-    });
-  }
+  // Label is everything up to the first ]; destination is the (...) that follows.
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_hyper, text, url) =>
+    url.startsWith('http')
+      ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`
+      : `<a href="${url}">${text}</a>`
+  );
 
   return html;
 };
