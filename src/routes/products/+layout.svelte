@@ -476,48 +476,50 @@
       @include tablet-and-below {
         display: flex;
       }
-      .button {
-        width: 100vw;
-        display: flex;
-        align-items: center;
-        background-color: var(--grey-0);
-        border-bottom: 1px solid var(--grey-1);
-        @include tablet {
-          padding: 0 2vw;
-          height: 7vw;
-          justify-content: flex-start;
-        }
-        @include mobile {
-          padding: 0 4.5vw;
-          height: 16vw;
-          justify-content: space-between;
-          flex-direction: row-reverse;
-        }
-        span {
-          color: var(--grey-7);
-        }
-        svg {
-          [fill] {
-            fill: var(--grey-5);
+      :global {
+        .button {
+          width: 100vw;
+          display: flex;
+          align-items: center;
+          background-color: var(--grey-0);
+          border-bottom: 1px solid var(--grey-1);
+          @include tablet {
+            padding: 0 2vw;
+            height: 7vw;
+            justify-content: flex-start;
           }
-          &.search {
-            @include tablet {
-              width: 3vw;
-              margin: 1vw;
-            }
-            @include mobile {
-              width: 7vw;
-              margin: 2vw;
-            }
+          @include mobile {
+            padding: 0 4.5vw;
+            height: 16vw;
+            justify-content: space-between;
+            flex-direction: row-reverse;
           }
-          &.arrow-up {
-            @include tablet {
-              width: 1.5vw;
-              margin: 2vw;
+          span {
+            color: var(--grey-7);
+          }
+          svg {
+            [fill] {
+              fill: var(--grey-5);
             }
-            @include mobile {
-              width: 4vw;
-              margin: 2.3vw;
+            &.search {
+              @include tablet {
+                width: 3vw;
+                margin: 1vw;
+              }
+              @include mobile {
+                width: 7vw;
+                margin: 2vw;
+              }
+            }
+            &.arrow-up {
+              @include tablet {
+                width: 1.5vw;
+                margin: 2vw;
+              }
+              @include mobile {
+                width: 4vw;
+                margin: 2.3vw;
+              }
             }
           }
         }

@@ -548,11 +548,13 @@
       p.message {
         background: #eee;
         color: var(--grey-7);
-        a {
-          color: var(--grey-7);
-          text-decoration: underline;
-          &:hover {
-            text-decoration: none;
+        :global {
+          a {
+            color: var(--grey-7);
+            text-decoration: underline;
+            &:hover {
+              text-decoration: none;
+            }
           }
         }
       }

@@ -31,7 +31,7 @@
   }
 </script>
 
-<li id={section.id} class="accordion-section" class:expanded>
+<li id={String(section.id)} class="accordion-section" class:expanded>
   {#if section.content}
     <button type="button" onclick={() => onButtonClick()}>
       <div class="left">
@@ -54,15 +54,9 @@
       <ul class="links">
         {#each section.links as link (link.id)}
           <li>
-            {#if link.url}
-              <p>
-                <Link url={link.url} label={link.label} />
-              </p>
-            {/if}
-
-            {#if link.route}
-              <Button url={link.route} model={link.model}>{link.label}</Button>
-            {/if}
+            <p>
+              <Link url={link.url} label={link.label} />
+            </p>
           </li>
         {/each}
       </ul>
@@ -76,6 +70,8 @@
       <div class="middle">
         <p>{section.label}</p>
       </div>
+
+      <div class="right"></div>
     </div>
   {/if}
 </li>
@@ -174,13 +170,15 @@
       }
       &:hover,
       &:focus {
-        span {
-          color: var(--blue-0);
-        }
-        .arrow {
-          svg {
-            [fill] {
-              fill: var(--blue-0);
+        :global {
+          span {
+            color: var(--blue-0);
+          }
+          .arrow {
+            svg {
+              [fill] {
+                fill: var(--blue-0);
+              }
             }
           }
         }
@@ -259,6 +257,11 @@
             }
           }
         }
+      }
+    }
+    .no-content {
+      .right {
+        display: none;
       }
     }
     .content {

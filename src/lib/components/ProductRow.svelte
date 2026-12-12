@@ -270,19 +270,21 @@
             padding: 1.2vw 4vw 0.6vw;
             border-radius: 0.5vw;
           }
-          mark {
-            background-color: transparent;
-            color: white;
-            display: inline-block;
-            position: relative;
-            &:after {
-              content: '';
-              position: absolute;
-              left: 0;
-              bottom: 3px;
-              height: 3px;
-              width: 100%;
-              background-color: yellow;
+          :global {
+            mark {
+              background-color: transparent;
+              color: white;
+              display: inline-block;
+              position: relative;
+              &:after {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: 3px;
+                height: 3px;
+                width: 100%;
+                background-color: yellow;
+              }
             }
           }
         }
@@ -336,9 +338,6 @@
               background: var(--orange-2);
               font-family: var(--semi-bold);
             }
-            &.grey {
-              background: var(--grey-5);
-            }
             &.red {
               background: var(--red-1);
             }
@@ -378,32 +377,36 @@
           @include mobile {
             max-height: calc(4 * 5vw * 1.8);
           }
-          p {
-            @include paragraph;
-            position: relative;
-            &:after {
-              content: '';
-              position: absolute;
-              bottom: 0;
-              right: 0;
-              width: 100%;
-              background: linear-gradient(to right, rgba(white, 0) 50%, rgba(white, 1) 100%);
-              @include widescreen {
-                height: calc(16px * 1.8);
+          :global {
+            p {
+              @include paragraph;
+              position: relative;
+              &:after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                width: 100%;
+                background: linear-gradient(to right, rgba(white, 0) 50%, rgba(white, 1) 100%);
+                @include widescreen {
+                  height: calc(16px * 1.8);
+                }
+                @include desktop {
+                  height: calc(1.333vw * 1.8);
+                }
+                @include tablet {
+                  height: calc(2.2vw * 1.8);
+                }
+                @include mobile {
+                  height: calc(5vw * 1.8);
+                }
               }
-              @include desktop {
-                height: calc(1.333vw * 1.8);
+              :global {
+                mark {
+                  background-color: yellow;
+                  color: var(--grey-7);
+                }
               }
-              @include tablet {
-                height: calc(2.2vw * 1.8);
-              }
-              @include mobile {
-                height: calc(5vw * 1.8);
-              }
-            }
-            mark {
-              background-color: yellow;
-              color: var(--grey-7);
             }
           }
         }
@@ -469,13 +472,15 @@
         &:hover {
           z-index: 1;
           cursor: pointer;
-          picture {
-            transform: scale(2);
-            @include widescreen {
-              box-shadow: 0 2px 4px rgba(black, 0.2);
-            }
-            @include desktop {
-              box-shadow: 0 vw(2px) vw(4px) rgba(black, 0.2);
+          :global {
+            picture {
+              transform: scale(2);
+              @include widescreen {
+                box-shadow: 0 2px 4px rgba(black, 0.2);
+              }
+              @include desktop {
+                box-shadow: 0 vw(2px) vw(4px) rgba(black, 0.2);
+              }
             }
           }
           .callout {
