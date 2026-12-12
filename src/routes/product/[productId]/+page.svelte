@@ -20,21 +20,7 @@
   let status = $derived(product.status);
 
   let familyLabel = $derived.by(() => {
-    if (product.label) {
-      return product.label;
-    }
-
-    if (product.subFamily?.id) {
-      return product.subFamily.nameSingle;
-    }
-
-    if (product.mainFamily?.id) {
-      return product.mainFamily.nameSingle;
-    }
-
-    console.warn(`${product.name} does not have a label, nor sub, nor main family`);
-
-    return '?';
+    return product.label || product.subFamily?.nameSingle || product.mainFamily?.nameSingle || '?';
   });
 
   let isReplaced = $derived(
