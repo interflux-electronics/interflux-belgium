@@ -11,6 +11,7 @@
   import { PUBLIC_CDN_HOST } from '$env/static/public';
   import type { Option } from '$lib/components/Pills.svelte';
   import type { Country, Document, CompanyMarket, Language } from '$lib/types';
+  import { getLanguages } from '$lib/helpers/getLanguages';
 
   // 1. Select your intention
 
@@ -117,12 +118,7 @@
     documentSelected = document;
   }
 
-  const languages: Language[] = [
-    { id: 'EN', label: m.english() },
-    { id: 'DE', label: m.german() },
-    { id: 'FR', label: m.french() },
-    { id: 'JA', label: m.japanese() }
-  ];
+  const languages: Language[] = getLanguages();
 
   let documentVariations = $derived.by(() => {
     const doc = documentSelected;
@@ -133,8 +129,9 @@
 
     return doc.variations.split(',').map((v, i) => {
       const id = i;
-      const language = languages.find((l) => l.id === v.split('.')[0]);
-      const label = `${doc.name} (${language.label})`;
+      const locale = v.split('.')[0] || 'EN';
+      const language = languages.find((l) => l.id === locale);
+      const label = `${doc.name} (${language?.label || m.english()})`;
       const url = `${PUBLIC_CDN_HOST}/${doc.path}-${v}`;
 
       return { id, label, url };
