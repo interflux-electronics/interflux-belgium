@@ -8,9 +8,9 @@ export const load: LayoutServerLoad = async ({ parent, params }) => {
 
   const { companies } = parentData;
 
-  const company = companies.find((c: Company) => c.slug === params.slug);
+  const company = companies.find((c: Company) => c.slug === params.companySlug);
 
-  console.log('✅ /contact/map/:slug', params.slug);
+  console.log('✅ /contact/map/:slug', company?.slug);
 
   return { company };
 };
