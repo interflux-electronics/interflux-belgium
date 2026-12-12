@@ -42,6 +42,16 @@ export default defineConfig({
           ]
         },
         {
+          pattern: 'https://prototype.interflux.com/:path(.*)?',
+          localized: [
+            ['de', 'https://prototype.interflux.com/de/:path(.*)?'],
+            ['fr', 'https://prototype.interflux.com/fr/:path(.*)?'],
+            ['es', 'https://prototype.interflux.com/es/:path(.*)?'],
+            ['nl', 'https://prototype.interflux.com/nl/:path(.*)?'],
+            ['en', 'https://prototype.interflux.com/:path(.*)?']
+          ]
+        },
+        {
           pattern: 'https://interflux.com/:path(.*)?',
           localized: [
             ['en', 'https://interflux.com/:path(.*)?'],
