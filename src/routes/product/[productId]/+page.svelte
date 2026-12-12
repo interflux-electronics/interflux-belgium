@@ -156,6 +156,8 @@
       product.compliesWithIso
     );
   });
+
+  let testResultsArray = $derived(product.testResults ? JSON.parse(product.testResults) : []);
 </script>
 
 <div class="liner">
@@ -366,10 +368,10 @@
                   </thead>
 
                   <tbody>
-                    {#each product.testResultsArray as row (row.id)}
+                    {#each testResultsArray as row, i (i)}
                       <tr>
-                        {#each row as cell (cell.id)}
-                          <td>{@html markdown(cell.label)}</td>
+                        {#each row as cell, i (i)}
+                          <td>{@html markdown(cell)}</td>
                         {/each}
                       </tr>
                     {/each}
