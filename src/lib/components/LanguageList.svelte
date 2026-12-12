@@ -32,7 +32,8 @@
   // let NL = { id: 'NL', nameNative: 'Nederland' };
 </script>
 
-<a href="https://interflux.com{page.url.pathname}">
+<!-- <a href="https://interflux.com{page.url.pathname}"> -->
+<a href={page.url.pathname}>
   <span>English<Svg name="arrow-right" /></span>
   <div class="flags">
     <Flag country={GB} />
@@ -56,7 +57,8 @@
 </a> 
 -->
 
-<a href="https://interflux.es{page.url.pathname}">
+<!-- <a href="https://interflux.es{page.url.pathname}"> -->
+<a href="/es{page.url.pathname}">
   <span>Español<Svg name="arrow-right" /></span>
   <div class="flags">
     <Flag country={ES} />
@@ -68,7 +70,8 @@
   </div>
 </a>
 
-<a href="https://interflux.de{page.url.pathname}">
+<!-- <a href="https://interflux.de{page.url.pathname}"> -->
+<a href="/de{page.url.pathname}">
   <span>Deutsch<Svg name="arrow-right" /></span>
   <div class="flags">
     <Flag country={DE} />
@@ -77,7 +80,8 @@
   </div>
 </a>
 
-<a href="https://interflux.fr{page.url.pathname}">
+<!-- <a href="https://interflux.fr{page.url.pathname}"> -->
+<a href="/fr{page.url.pathname}">
   <span>français<Svg name="arrow-right" /></span>
   <div class="flags">
     <Flag country={FR} />
