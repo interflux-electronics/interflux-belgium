@@ -182,5 +182,26 @@
   "what_we_do_h": "What we do",
   "what_we_do_p": "We research & develop the **chemistry** needed for soldering **electronics**.",
   "why_interflux": "Why Interflux?",
-  "yes": "yes"
+  "yes": "yes",
+
+  "see_all_x": "See all {x}",
+  "summary": "Summary",
+  "key_advantages": "Key advantages",
+  "physical_and_chemical_properties": "Physical & chemical properties",
+  "quality_compliance": "Quality compliance",
+  "complies_with_IPCJSTD004A": "{product} complies with the [IPC J-STD-004A](https://www.ipc.org/) standards for soldering fluxes.",
+  "complies_with_IPCJSTD004B": "{product} complies with the [IPC J-STD-004B](https://www.ipc.org/) standards for soldering fluxes.",
+  "complies_with_IPCJSTD005": "{product} complies with the [IPC J-STD-005](https://www.ipc.org/) standard for solder pastes.",
+  "complies_with_IEC": "{product} complies with the European Standard [EN 61190-1-1(2002)](https://www.standards.govt.nz/shop/iec-61190-1-12002/) which outlines the requirements for soldering fluxes for high-quality interconnections in electronics assembly.",
+  "complies_with_ROHS": "{product} complies with the European Union's [RoHS](https://en.wikipedia.org/wiki/Restriction_of_Hazardous_Substances_Directive) directive for restricting the use of certain hazardous substances in electrical and electronic equipment.",
+  "complies_with_ISO": "{product} is produced at Interflux Electronics in Belgium, which has been certified year after year with the [ISO 9001](https://www.iso.org/) standard for reliable quality management systems.",
+  "test_results": "Test results",
+  "property": "property",
+  "result": "result",
+  "method": "method",
+  "how_to_use": "How to use {product}",
+  "need_help": "Need help?",
+  "ask_someone_with_experience": "Ask someone with decades of fields experience in soldering electronics.",
+  "available_in_x_languages": "Available in {count} languages",
+  "spanish": "Spanish"
 }

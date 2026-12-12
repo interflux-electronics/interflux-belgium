@@ -25,16 +25,54 @@ export interface File {
   category: Category;
 }
 
+export interface ProductVideo {
+  // database
+  id: string;
+  video: Video;
+  product: Product;
+  public: boolean;
+  rank: number;
+
+  // extended
+  // ...
+}
+
+export interface ProductImage {
+  // database
+  id: string;
+  image: Image;
+  product: Product;
+  public: boolean;
+  rank: number;
+
+  // extended
+  // ...
+}
+
 export interface Image {
+  // database
+  id: string;
   path: string;
-  variations: VariationList;
   alt: string;
+  variations: VariationList;
+  caption: string;
+  company: Company;
+  productImages: ProductImage[];
+
+  // extended
+  // ...
 }
 
 export interface Video {
+  // database
+  id: string;
   path: string;
+  title: string;
   variations: VariationList;
-  alt: string;
+  productVideos: ProductVideo[];
+
+  // extended
+  // ...
 }
 
 export type ImageSize = `${number}x${number}`;
@@ -49,21 +87,44 @@ export type VariationList =
 export type GroupBy = 'mainFamily' | 'subFamily' | 'alloy' | 'mainFamilyForUse' | 'none';
 
 export interface Product {
+  // database
   id: string;
   name: string;
+  mainFamily: ProductFamily;
+  subFamily: ProductFamily;
   label: string;
   pitch: string;
+  summary: string;
+  instructions: string;
   status: 'new' | 'popular' | 'recommended' | 'outdated' | 'discontinued' | 'offline';
+  avatarAlt: string;
+  avatarCaption: string;
   avatarPath: string;
   avatarVariations: VariationList;
-  avatarAlt: string;
-  familyLabel: string;
-  subFamily: ProductFamily;
-  mainFamily: ProductFamily;
-  uses: Use[];
-  superiorProduct: Product;
-  productUses: ProductUse[];
+  compliesWithIec: boolean;
+  compliesWithIpcjstd004A: boolean;
+  compliesWithIpcjstd004B: boolean;
+  compliesWithIpcjstd005: boolean;
+  compliesWithIso: boolean;
+  compliesWithRohs: boolean;
+  documents: Document[];
+  frontPageRank: boolean;
+  image: Image;
+  onFrontPage: boolean;
+  productDocuments: ProductDocument[];
+  productImages: ProductImage[];
   productQualities: ProductQuality[];
+  productUses: ProductUse[];
+  productVideos: ProductVideo[];
+  properties: string;
+  qualities: Quality[];
+  rankAmongFamily: number;
+  superiorProduct: Product;
+  testResults: string;
+  uses: Use[];
+
+  // extended
+  familyLabel: string;
 }
 
 export interface ProductFamily {
@@ -79,21 +140,34 @@ export interface ProductFamily {
 }
 
 export interface Use {
+  // database
   id: string;
-  slug?: string;
-  text?: string;
+  slug: string;
+  text: string;
+  icon?: string;
   gist?: string;
-  productUses?: ProductUse[];
+  rank?: number;
+  image?: Image;
   products?: Product[];
+  productUses?: ProductUse[];
+
+  // extended
+  iconURL: string;
 }
 
 export interface Quality {
+  // database
   id: string;
-  slug?: string;
-  text?: string;
+  slug: string;
+  text: string;
+  icon?: string;
   gist?: string;
-  productQualities?: ProductQuality[];
+  rank?: number;
   products?: Product[];
+  productQualities?: ProductQuality[];
+
+  // extended
+  iconURL: string;
 }
 
 export interface ProductUse {
@@ -134,9 +208,14 @@ export interface Document {
   path: string;
   variations: string;
   documentCategory: DocumentCategory;
+  productDocuments: ProductDocument[];
 }
 
 export interface DocumentCategory {
+  id: string;
+}
+
+export interface ProductDocument {
   id: string;
 }
 

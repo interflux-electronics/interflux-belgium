@@ -51,6 +51,10 @@
 
     return '?';
   });
+
+  let isReplaced = $derived(
+    product.superiorProduct?.id && (status === 'outdated' || status === 'discontinued')
+  );
 </script>
 
 <li id={product.id} class="product-row {product.status}">
@@ -90,7 +94,7 @@
           <h4 class="red">{m.out_of_production()}</h4>
         {/if}
       </div>
-      {#if product.superiorProduct?.id}
+      {#if isReplaced}
         <p>{m.a_has_been_replace_by_b({ a: product.name, b: product.superiorProduct.name })}</p>
       {:else}
         {#if product.pitch}
