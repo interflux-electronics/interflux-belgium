@@ -10,7 +10,6 @@
   let US = { id: 'US', nameNative: 'USA', nameEnglish: 'USA' };
   let CA = { id: 'CA', nameNative: 'Canada', nameEnglish: 'Canada' };
   let AU = { id: 'AU', nameNative: 'Australia', nameEnglish: 'Australia' };
-  let NZ = { id: 'NZ', nameNative: 'New Zealand', nameEnglish: 'New Zealand' };
   let SG = { id: 'SG', nameNative: 'Singapore', nameEnglish: 'Singapore' };
 
   // Chinese
@@ -48,7 +47,6 @@
     <Flag country={US} />
     <Flag country={CA} />
     <Flag country={AU} />
-    <Flag country={NZ} />
     <Flag country={SG} />
   </div>
 </a>
