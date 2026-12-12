@@ -340,6 +340,7 @@
           span {
             color: white;
             font-family: var(--bold);
+            white-space: nowrap;
             @include widescreen {
               font-size: 16px;
             }

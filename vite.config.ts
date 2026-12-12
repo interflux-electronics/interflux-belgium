@@ -38,6 +38,7 @@ export default defineConfig({
             ['fr', 'http://localhost::port?/fr/:path(.*)?'],
             ['es', 'http://localhost::port?/es/:path(.*)?'],
             ['nl', 'http://localhost::port?/nl/:path(.*)?'],
+            ['zh', 'http://localhost::port?/zh/:path(.*)?'],
             ['en', 'http://localhost::port?/:path(.*)?']
           ]
         },
@@ -48,6 +49,7 @@ export default defineConfig({
             ['fr', 'https://prototype.interflux.com/fr/:path(.*)?'],
             ['es', 'https://prototype.interflux.com/es/:path(.*)?'],
             ['nl', 'https://prototype.interflux.com/nl/:path(.*)?'],
+            ['zh', 'https://prototype.interflux.com/zh/:path(.*)?'],
             ['en', 'https://prototype.interflux.com/:path(.*)?']
           ]
         },

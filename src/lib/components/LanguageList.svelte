@@ -14,18 +14,17 @@
   let SG = { id: 'SG', nameNative: 'Singapore', nameEnglish: 'Singapore' };
 
   // Chinese
-  // let CN = { id: 'CN', nameNative: '中国', nameEnglish: 'China' };
-  // let TW = { id: 'TW', nameNative: '臺灣', nameEnglish: 'Taiwan' };
-  // let HK = { id: 'HK', nameNative: '香港', nameEnglish: 'Hong Kong' };
-  // let MO = { id: 'MO', nameNative: '澳門', nameEnglish: 'Macau' };
+  let CN = { id: 'CN', nameNative: '中国', nameEnglish: 'China' };
+  let TW = { id: 'TW', nameNative: '臺灣', nameEnglish: 'Taiwan' };
+  let HK = { id: 'HK', nameNative: '香港', nameEnglish: 'Hong Kong' };
+  let MO = { id: 'MO', nameNative: '澳門', nameEnglish: 'Macau' };
 
   // Español
   let ES = { id: 'ES', nameNative: 'España', nameEnglish: 'Spain' };
   let MX = { id: 'MX', nameNative: 'México', nameEnglish: 'Mexico' };
-  let AR = { id: 'AR', nameNative: 'Argentina', nameEnglish: 'Argentina' };
-  let CL = { id: 'CL', nameNative: 'Chile', nameEnglish: 'Chile' };
+  let CR = { id: 'CR', nameNative: 'Costa Rica', nameEnglish: 'Costa Rica' };
+  let DO = { id: 'DO', nameNative: 'República Dominicana', nameEnglish: 'Dominican Republic' };
   let CO = { id: 'CO', nameNative: 'Colombia', nameEnglish: 'Colombia' };
-  let PE = { id: 'PE', nameNative: 'Perú', nameEnglish: 'Peru' };
 
   // Deutsch
   let DE = { id: 'DE', nameNative: 'Deutschland', nameEnglish: 'Germany' };
@@ -55,7 +54,7 @@
 </a>
 
 <!-- <a href='https://interflux.com.cn{page.url.pathname}'> -->
-<!-- <a href="/zh{path}">
+<a href="/zh{path}">
   <span>中文<Svg name="arrow-right" /></span>
   <div class="flags">
     <Flag country={CN} />
@@ -63,7 +62,7 @@
     <Flag country={HK} />
     <Flag country={MO} />
   </div>
-</a> -->
+</a>
 
 <!-- <a href="https://interflux.es{page.url.pathname}"> -->
 <a href="/es{path}">
@@ -71,10 +70,9 @@
   <div class="flags">
     <Flag country={ES} />
     <Flag country={MX} />
-    <Flag country={AR} />
-    <Flag country={CL} />
+    <Flag country={CR} />
+    <Flag country={DO} />
     <Flag country={CO} />
-    <Flag country={PE} />
   </div>
 </a>
 
