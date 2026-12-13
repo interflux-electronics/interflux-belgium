@@ -47,7 +47,7 @@ export interface Image {
   id: string;
   path: string;
   alt: string;
-  variations: VariationList;
+  variations: ImageVariationList;
   caption: string;
   company: Company;
   productImages: ProductImage[];
@@ -61,15 +61,16 @@ export interface Video {
   id: string;
   path: string;
   title: string;
-  variations: VariationList;
+  variations: ImageVariationList;
   productVideos: ProductVideo[];
 
   // extended
   // ...
 }
 
-export interface OpenGraphImage {
-  path: string;
+// not in database
+export interface ImageVariant {
+  url: string;
   width: string;
   height: string;
   alt: string;
@@ -77,12 +78,12 @@ export interface OpenGraphImage {
 
 export type ImageSize = `${number}x${number}`;
 export type ImageExtension = 'webp' | 'jpg' | 'png' | 'svg' | 'mp4' | 'webm' | 'ogg';
-export type Variation = `@${ImageSize}.${ImageExtension}`;
-export type VariationList =
-  | Variation
-  | `${Variation},${Variation}`
-  | `${Variation},${Variation},${Variation}`
-  | `${Variation},${Variation},${Variation},${Variation}`;
+export type ImageSuffix = `@${ImageSize}.${ImageExtension}`;
+export type ImageVariationList =
+  | ImageSuffix
+  | `${ImageSuffix},${ImageSuffix}`
+  | `${ImageSuffix},${ImageSuffix},${ImageSuffix}`
+  | `${ImageSuffix},${ImageSuffix},${ImageSuffix},${ImageSuffix}`;
 
 export type GroupBy = 'mainFamily' | 'subFamily' | 'alloy' | 'mainFamilyForUse' | 'none';
 
@@ -100,7 +101,7 @@ export interface Product {
   avatarAlt: string;
   avatarCaption: string;
   avatarPath: string;
-  avatarVariations: VariationList;
+  avatarVariations: ImageVariationList;
   compliesWithIec: boolean;
   compliesWithIpcjstd004A: boolean;
   compliesWithIpcjstd004B: boolean;
@@ -233,7 +234,7 @@ export interface Person {
   id: string;
   fullName: string;
   avatarPath: string;
-  avatarVariations: VariationList;
+  avatarVariations: ImageVariationList;
   avatarAlt: string;
 }
 

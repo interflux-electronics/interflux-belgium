@@ -2,6 +2,7 @@
   import { m } from '$lib/paraglide/messages';
   import { markdown } from '$lib/helpers/markdown';
   import { toDefinitionList } from '$lib/helpers/toDefinitionList';
+  import { toDefinitionObject } from '$lib/helpers/toDefinitionObject';
   import { PUBLIC_CDN_HOST as cdnHost } from '$env/static/public';
   import Button from '$lib/components/Button.svelte';
   import Svg from '$lib/components/Svg.svelte';
@@ -9,6 +10,7 @@
   import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
   import ResponsiveVideo from '$lib/components/ResponsiveVideo.svelte';
   import chain from '$lib/helpers/chain';
+  import { closestVariant } from '$lib/helpers/closestVariant';
   import { getLanguages } from '$lib/helpers/getLanguages';
   import type { PageProps } from './$types';
   import type {
@@ -51,6 +53,12 @@
   function setHero(image: Image) {
     chosenImage = image;
   }
+
+  let optimalImageVariants: ImageVariant[] = $derived.by(() => {
+    return images
+      .map((img) => closestVariant(1200, 'webp', img))
+      .filter((item) => item !== undefined);
+  });
 
   // VIDEOS
 
@@ -118,9 +126,9 @@
 
   let documentSections: Section[] = $derived.by(() => {
     return documents.map((doc) => {
-      const variationParts = doc.variations.split(',');
+      const variants = doc.variations.split(',');
 
-      let links = variationParts.map((ext: string, i: number) => {
+      let links = variants.map((ext: string, i: number) => {
         let locale = ext.split('.')[0] || 'EN';
         let language = languages.find((l) => l.id === locale);
 
@@ -133,7 +141,7 @@
 
       const n = links.length;
 
-      const ext = (variationParts[0].split('.').at(-1) || 'pdf').toUpperCase();
+      const ext = (variants[0].split('.').at(-1) || 'pdf').toUpperCase();
 
       return {
         id: doc.id,
@@ -176,89 +184,61 @@
   // Finds the best image to serve the Open Graph protocol (social media)
   // The logic below searches through all image variations and find the JPG
   // which has a width of exact 1200 (or closest to).
-  let ogImage: OpenGraphImage | undefined = $derived.by(() => {
-    const JPGs = product.avatarVariations
-      ? product.avatarVariations.split(',').filter((x) => x.split('.')[1] === 'jpg')
-      : [];
-
-    if (!JPGs.length) {
-      return undefined;
-    }
-
-    const optimalWidth: number = 1200;
-
-    // ['200x200','400x400', ...]
-    const sizes: string[] = JPGs.map((x) => x.split('.')[0].replace('@', ''));
-
-    // [400, 200, 0, -200, ...]
-    const distances: number[] = sizes.map((size) => {
-      const width = Number(size.split('x')[0]);
-      return width - optimalWidth;
-    });
-
-    // [400, 200, 0]
-    const larger: number[] = distances.filter((d) => d >= 0);
-
-    // [-200, ...]
-    const smaller: number[] = distances.filter((d) => d < 0);
-
-    // 0
-    const closestDistance: number = larger.length ? Math.min(...larger) : Math.max(...smaller);
-
-    // "1200x1200"
-    const optimalSize: string | undefined = sizes.find((size) => {
-      return Number(size.split('x')[0]) - optimalWidth === closestDistance;
-    });
-
-    if (!optimalSize) {
-      return undefined;
-    }
-
-    const width: string = optimalSize.split('x')[0];
-    const height: string = optimalSize.split('x')[1];
-    const path = `${cdnHost}/${product.avatarPath}@${width}x${height}.jpg`;
-    const alt = product.avatarAlt;
-
-    return { path, width, height, alt };
-  });
+  let ogImage: ImageVariant | undefined = $derived(closestVariant(1200, 'webp', avatar));
 
   let productURL = $derived(`https://interflux.com/product/${product.id}`);
 
   let microData = $derived.by(() => {
     const { id, name, pitch } = product;
 
+    const properties = toDefinitionObject(product.properties);
+    const additionalProperty = Object.entries(properties).map(([name, value]) => ({
+      '@type': 'PropertyValue',
+      name,
+      value
+    }));
+
+    const certifications = [
+      product.compliesWithIpcjstd004A && { '@type': 'Certification', name: 'IPC J-STD-004A' },
+      product.compliesWithIpcjstd004B && { '@type': 'Certification', name: 'IPC J-STD-004B' },
+      product.compliesWithIpcjstd005 && { '@type': 'Certification', name: 'IPC J-STD-005' },
+      product.compliesWithIec && { '@type': 'Certification', name: 'IEC' },
+      product.compliesWithRohs && { '@type': 'Certification', name: 'RoHS' },
+      product.compliesWithIso && { '@type': 'Certification', name: 'ISO 9001' }
+    ].filter(Boolean);
+
     let productHash = {
       '@type': 'Product',
       '@id': productURL,
       url: productURL,
+      productID: id,
+      sku: id,
       name: name,
       category: familyLabel,
       description: pitch,
+      image: optimalImageVariants.map((v) => v.url),
       brand: { '@type': 'Brand', name: 'Interflux Electronics' },
       manufacturer: { '@id': 'https://interflux.com' },
-      productID: id,
+      additionalProperty: additionalProperty.length ? additionalProperty : undefined,
+      hasCertification: certifications.length ? certifications : undefined,
+      subjectOf: documents.flatMap((d) => {
+        if (!d.variations) return [];
 
-      // TODO: all images
-      image: ogImage ? [ogImage.path] : undefined
-      // sku: "IF 2005M",
-      // mpn: "IF 2005M",
+        return d.variations.split(',').map((v) => {
+          const [locale, ext] = v.split('.');
+          const url = `${cdnHost}/${d.path}-${v}`;
 
-      // TODO: qualities and uses
-      // additionalProperty": [
-      //   { "@type": "PropertyValue", "name": "Flash point", "value": "…" }
-      // ],
-
-      // TODO: compliance
-      // "hasCertification": [
-      //   { "@type": "Certification", "name": "IPC J-STD-004B" }
-      // ],
-
-      // TODO: documents
-      // "subjectOf": [{ "@id": "https://cdn.interflux.com/…pdf" }],
-      // DigitalDocument nodes (url, name, encodingFormat: application/pdf, inLanguage
-
-      // TODO: superiorProduct
-      // "isRelatedTo": { "@id": "https://interflux.com/product/…" },
+          return {
+            '@type': 'DigitalDocument',
+            '@id': url,
+            url,
+            name: d.name,
+            encodingFormat: ext === 'pdf' ? 'application/pdf' : undefined,
+            inLanguage: locale || 'en',
+            about: { '@id': productURL }
+          };
+        });
+      })
     };
 
     return {
@@ -288,7 +268,7 @@
   <meta property="og:description" content={description} />
 
   {#if ogImage}
-    <meta property="og:image" content={ogImage.path} />
+    <meta property="og:image" content={ogImage.url} />
     <meta property="og:image:width" content={ogImage.width} />
     <meta property="og:image:height" content={ogImage.height} />
     <meta property="og:image:alt" content={ogImage.alt} />
