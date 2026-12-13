@@ -449,6 +449,7 @@
         flex-direction: column;
         small {
           font-family: var(--semi-bold);
+          color: white;
           @include widescreen {
             font-size: 20px;
           }
