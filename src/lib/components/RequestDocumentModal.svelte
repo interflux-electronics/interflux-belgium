@@ -2,15 +2,20 @@
   import Button from '$lib/components/Button.svelte';
   import { m } from '$lib/paraglide/messages';
   import { modal } from '$lib/state/modal.svelte';
+  import type { DocumentVariation } from '$lib/types';
 
-  let { file }: Record<string, any> = $props();
+  interface Props {
+    variation?: DocumentVariation;
+  }
 
-  let category = $derived(file?.category.id);
+  let { variation }: Props = $props();
+
+  let category = $derived(variation?.category.id);
 
   let mailto = $derived.by(() => {
     const to = 'reach@interflux.com';
     const params = new URLSearchParams({
-      subject: `Request for ${file?.label || 'document'}`
+      subject: `Request for ${variation?.label || 'document'}`
     });
 
     return `mailto:${to}?${params.toString()}`;
@@ -26,8 +31,14 @@
 {/if}
 
 <div class="buttons">
-  <Button label={m.back()} theme="medium secondary" onClick={() => modal.close()} />
-  <Button label="reach@interflux.com" url={mailto} theme="medium primary orange" icon="email" />
+  <Button label={m.back()} size="medium" theme="secondary" onClick={() => modal.close()} />
+  <Button
+    label="reach@interflux.com"
+    url={mailto}
+    size="medium"
+    theme="primary orange"
+    icon="email"
+  />
 </div>
 
 <style lang="scss">

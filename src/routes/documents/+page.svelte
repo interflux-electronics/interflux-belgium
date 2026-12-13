@@ -2,21 +2,19 @@
   import { PUBLIC_CDN_HOST } from '$env/static/public';
   import { modal } from '$lib/state/modal.svelte';
   import { mark, downcase } from '$lib/helpers';
-  import chain from '$lib/helpers/chain';
   import { m } from '$lib/paraglide/messages';
   import { mobile } from '$lib/state/media.svelte';
   import { getLanguages } from '$lib/helpers/getLanguages';
-
+  import chain from '$lib/helpers/chain';
   import Svg from '$lib/components/Svg.svelte';
   import HeaderHero from '$lib/components/HeaderHero.svelte';
   import Pills from '$lib/components/Pills.svelte';
   import TextInput from '$lib/components/TextInput.svelte';
   import Button from '$lib/components/Button.svelte';
   import RequestDocumentModal from '$lib/components/RequestDocumentModal.svelte';
-
   import type { PageProps } from './$types';
   import type { Option } from '$lib/components/Pills.svelte';
-  import type { Document, Product, File, Language, Category } from '$lib/types';
+  import type { Document, DocumentVariation, Product, Language, Category } from '$lib/types';
 
   let { data }: PageProps = $props();
 
@@ -47,25 +45,36 @@
   // * Create 1 row per product for SDS
   // * Create 1 row for REACH
   //
-  let extendedDocs = $derived.by(() => {
+  let variations: DocumentVariation[] = $derived.by(() => {
     const english = languages.find((l) => l.id === 'EN');
     const sds = categories.find((c) => c.id === 'SDS');
     const reach = categories.find((c) => c.id === 'REACH');
 
-    const list = documents
+    if (!english || !sds || !reach) {
+      return [];
+    }
+
+    const list: DocumentVariation[] = documents
       .map((doc: Document) => {
         return doc.variations.split(',').map((ext: string) => {
           let language = languages.find((l) => l.id === ext.split('.')[0]);
+          let category = categories.find((c) => c.id === doc.documentCategory.id);
 
           // For documents without language naming convention, assume English.
           if (!language) {
-            language = languages.find((l) => l.id === 'EN');
+            language = english;
+          }
+
+          // Guard
+          if (!category) {
+            category = { id: 'document', label: 'document', icon: 'document' };
           }
 
           return {
+            id: `${doc.path}-${ext}`,
             label: doc.name,
             language,
-            category: categories.find((c) => c.id === doc.documentCategory.id),
+            category,
             url: `${PUBLIC_CDN_HOST}/${doc.path}-${ext}`
           };
         });
@@ -78,7 +87,7 @@
         label: `SDS ${p.name}`,
         language: english,
         category: sds,
-        onClick: (file: File) => modal.open(RequestDocumentModal, { file })
+        onClick: (v: DocumentVariation) => modal.open(RequestDocumentModal, { variation: v })
       });
     });
 
@@ -87,14 +96,14 @@
       label: m.reach_related_docs(),
       language: english,
       category: reach,
-      onClick: (file: File) => modal.open(RequestDocumentModal, { file })
+      onClick: (v: DocumentVariation) => modal.open(RequestDocumentModal, { variation: v })
     });
 
     return list;
   });
 
   // The document list is always shown alphabetically
-  let sortedDocs = $derived(chain(extendedDocs).sortBy('label'));
+  let variationsSorted = $derived(chain(variations).sortBy('label').toArray());
 
   // Remove documents which do not match the user inputs:
   //
@@ -102,36 +111,36 @@
   // * category
   // * language
   //
-  let filteredDocs = $derived.by(() => {
-    let arr = sortedDocs;
+  let variationsFiltered = $derived.by(() => {
+    let arr = variationsSorted;
 
     // Split search queries in to words so that "pac mlf" would show "IF Pacific 2009MLF"
     if (query) {
       const words = query.trim().split(' ');
 
       // Filter the original list
-      arr = arr.filter((file: File) => {
+      arr = arr.filter((v: DocumentVariation) => {
         // All words in the search query must match
         return words.every((word) => {
           const regex = new RegExp(word, 'gi');
 
-          return regex.test(file.label);
+          return regex.test(v.label);
         });
       });
     }
 
     if (category) {
-      arr = arr.filter((file: File) => file.category?.id === category?.id);
+      arr = arr.filter((v: DocumentVariation) => v.category?.id === category?.id);
     }
 
     if (language) {
-      arr = arr.filter((file: File) => file.language?.id === language?.id);
+      arr = arr.filter((v: DocumentVariation) => v.language?.id === language?.id);
     }
 
     return arr;
   });
 
-  let count = $derived(filteredDocs.length);
+  let count = $derived(variationsFiltered.length);
   let count_in_words = $derived.by(() => {
     if (query && count < 1) {
       return m.no_matches_for({ query });
@@ -151,66 +160,81 @@
   let showAll = $state(false);
 
   // The documents the user gets to see (after extend, sort, filter and truncate)
-  let shownDocs = $derived(showAll ? filteredDocs : filteredDocs.slice(0, TRUNC));
+  let variationsShown: DocumentVariation[] = $derived(
+    showAll ? variationsFiltered : variationsFiltered.slice(0, TRUNC)
+  );
 
   // As users apply filters, the available categories shrinks
   let categoryOptions: Option[] = $derived.by(() => {
     return categories.filter((cat) => {
-      return filteredDocs.find((file: File) => file.category.id === cat.id);
+      return variationsFiltered.find((v: DocumentVariation) => v.category.id === cat.id);
     });
   });
 
   // As users apply filters, the available languages shrinks
   let languageOptions: Option[] = $derived.by(() => {
     return languages.filter((lang) => {
-      return filteredDocs.find((file: File) => file.language.id === lang.id);
+      return variationsFiltered.find((v: DocumentVariation) => v.language.id === lang.id);
     });
   });
+
+  // SEO
+
+  const title = m.documents();
+  const description = m.seo_documents_desc();
 </script>
 
-{#snippet docLink(file: File)}
+<svelte:head>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://cdn.interflux.com/images/public/og/og-documents.jpg" />
+</svelte:head>
+
+{#snippet rowContent(v: DocumentVariation)}
   <div class="labels">
     {#if mobile.current}
       <p>
         {#if query}
-          {@html mark(file.label, query)}
+          {@html mark(v.label, query)}
         {:else}
-          {file.label}
+          {v.label}
         {/if}
 
-        {#if file.language}
-          | {file.language.label}
+        {#if v.language}
+          | {v.language.label}
         {/if}
 
-        {#if file.category}
-          | {file.category.long || file.category.label}
+        {#if v.category}
+          | {v.category.long || v.category.label}
         {/if}
       </p>
     {:else}
       <div class="left">
         <p>
           {#if query}
-            {@html mark(file.label, query)}
+            {@html mark(v.label, query)}
           {:else}
-            {file.label}
+            {v.label}
           {/if}
         </p>
       </div>
 
       <div class="right">
-        {#if file.language}
-          <p><small>{file.language.label}</small></p>
+        {#if v.language}
+          <p><small>{v.language.label}</small></p>
         {/if}
 
-        {#if file.category}
-          <p><small>{file.category.long || file.category.label}</small></p>
+        {#if v.category}
+          <p><small>{v.category.long || v.category.label}</small></p>
         {/if}
       </div>
     {/if}
   </div>
 
   <div class="icon">
-    <Svg name={file.category.icon} />
+    <Svg name={v.category.icon} />
   </div>
 {/snippet}
 
@@ -259,16 +283,17 @@
       <p class="count">{count_in_words}</p>
       {#if count > 0}
         <div class="documents">
-          {#each shownDocs as doc, index (index)}
+          {#each variationsShown as doc (doc.id)}
             {#if doc.url}
               <a href={doc.url} target="_blank" class="document">
-                {@render docLink(doc)}
+                {@render rowContent(doc)}
               </a>
             {/if}
 
             {#if doc.onClick}
-              <button onclick={() => doc.onClick(doc)} class="document">
-                {@render docLink(doc)}
+              {@const onClick = doc.onClick}
+              <button onclick={() => onClick(doc)} class="document">
+                {@render rowContent(doc)}
               </button>
             {/if}
           {/each}

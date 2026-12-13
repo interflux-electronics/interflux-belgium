@@ -18,13 +18,6 @@ export interface Language {
   label: string;
 }
 
-export interface File {
-  url: string;
-  label: string;
-  language: Language;
-  category: Category;
-}
-
 export interface ProductVideo {
   // database
   id: string;
@@ -213,6 +206,16 @@ export interface Document {
 
 export interface DocumentCategory {
   id: string;
+}
+
+export interface DocumentVariation {
+  // extended
+  id: string;
+  label: string;
+  language: Language;
+  category: Category;
+  url?: string;
+  onClick?: (v: DocumentVariation) => void;
 }
 
 export interface ProductDocument {
