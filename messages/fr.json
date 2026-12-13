@@ -41,7 +41,7 @@
   "complies_with_ISO": "{product} est produit chez Interflux Electronics en Belgique, certifié année après année selon la norme [ISO 9001](https://www.iso.org/) pour des systèmes de management de la qualité fiables.",
   "complies_with_ROHS": "{product} est conforme à la directive [RoHS](https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en) de l'Union européenne relative à la limitation de l'utilisation de certaines substances dangereuses dans les équipements électriques et électroniques.",
   "contact_map_1": "Nous offrons une assistance dans le monde entier",
-  "contact_map_2": "Le réseau Interflux se compose de 40 partenaires dans le monde entier et est présent dans les régions clés de l'industrie de la fabrication électronique. Cela signifie qu'il y a de fortes chances que quelqu'un près de chez vous puisse fournir des produits Interflux et une assistance locale.",
+  "contact_map_2": "Le réseau Interflux se compose de {count} partenaires dans le monde entier et est présent dans les régions clés de l'industrie de la fabrication électronique. Cela signifie qu'il y a de fortes chances que quelqu'un près de chez vous puisse fournir des produits Interflux et une assistance locale.",
   "contact_map_3": "Agrandir la carte",
   "contact_network_1": "Recherchez dans notre réseau",
   "contact_network_2": "Saisissez le nom d'une entreprise, d'une personne ou d'un pays.",

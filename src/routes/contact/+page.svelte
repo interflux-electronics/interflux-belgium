@@ -94,7 +94,7 @@
 <section id="map">
   <div class="liner">
     <h2 class="h2">{m.contact_map_1()}</h2>
-    <p>{m.contact_map_2()}</p>
+    <p>{m.contact_map_2({ count })}</p>
 
     <div class="container">
       {#if isLoading}

@@ -41,7 +41,7 @@
   "complies_with_ISO": "{product} is produced at Interflux Electronics in Belgium, which has been certified year after year with the [ISO 9001](https://www.iso.org/) standard for reliable quality management systems.",
   "complies_with_ROHS": "{product} complies with the European Union's [RoHS](https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en) directive for restricting the use of certain hazardous substances in electrical and electronic equipment.",
   "contact_map_1": "We offer support worldwide",
-  "contact_map_2": "The Interflux Network consists of 40 partners worldwide and is located in key regions for the electronics manufacturing industry. That means there is good chance someone near you can deliver Interflux products and localised support.",
+  "contact_map_2": "The Interflux Network consists of {count} partners worldwide and is located in key regions for the electronics manufacturing industry. That means there is good chance someone near you can deliver Interflux products and localised support.",
   "contact_map_3": "Expand map",
   "contact_network_1": "Search our network",
   "contact_network_2": "Enter the name of a company, person or country.",
