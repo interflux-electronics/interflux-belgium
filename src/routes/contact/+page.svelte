@@ -8,6 +8,9 @@
   import type { PageProps } from './$types';
   import type { Company } from '$lib/types';
 
+  const title = m.contact();
+  const orgId = 'https://interflux.com';
+
   let { data }: PageProps = $props();
 
   let isLoading: boolean = $derived(!data);
@@ -15,21 +18,15 @@
   let count: number = $derived(companies?.length || 48);
   let description = $derived(m.seo_contact_desc({ count }));
 
-  const title = 'Contact';
-  const canonicalPath = '/contact';
-  const orgId = 'https://interflux.com';
-
   let affiliates = $derived.by(() => {
     return companies.map((c) => {
-      const employee = (c.publicMembers ?? []).map((member) => ({
+      const employees = (c.publicMembers ?? []).map((member) => ({
         '@type': 'Person',
         name: member.person.fullName,
         jobTitle: member.title,
         email: member.email,
         telephone: member.phoneForRobots ?? member.landlineForRobots,
-        image: member.person.avatarPath
-          ? `${cdnHost}/${member.person.avatarPath}`
-          : undefined
+        image: member.person.avatarPath ? `${cdnHost}/${member.person.avatarPath}` : undefined
       }));
 
       return {
@@ -41,7 +38,7 @@
         email: c.emailGeneral,
         telephone: c.phoneForRobots,
         address: c.address,
-        ...(employee.length ? { employee } : {})
+        ...(employees.length ? { employees } : {})
       };
     });
   });
