@@ -42,7 +42,7 @@
         <p>
           <span>Steven Teliszewski</span>
           <span>{m.coo_at_interflux()}</span>
-          <span>{m.many_years_experience({years: stevenYears})}</span>
+          <span>{m.many_years_experience({ years: stevenYears })}</span>
         </p>
       </div>
 

@@ -6,7 +6,7 @@
   import ResponsiveVideo from '$lib/components/ResponsiveVideo.svelte';
 
   const title = m.company();
-  const description = m.seo_homepage_desc();
+  const description = m.seo_company_desc();
   const orgId = 'https://interflux.com';
 
   let count = $derived(new Date().getFullYear() - 1980);
@@ -63,7 +63,7 @@
             '@type': 'Brand',
             name: 'Interflux',
             logo: `${cdnHost}/images/logos/interflux-electronics-logo-white-on-blue.svg`,
-            description: m.seo_homepage_desc(),
+            description: description,
             url: 'https://interflux.com'
           },
           {
