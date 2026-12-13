@@ -96,7 +96,7 @@
           <div class="features">
             {#each features as feature (feature.id)}
               <div class="feature">
-                <Image src="{PUBLIC_CDN_HOST}/{feature.icon || '/images/icons/check.svg'}" />
+                <Image src="{PUBLIC_CDN_HOST}/{feature.icon || 'images/icons/check.svg'}" />
                 <div class="callout">
                   <span>
                     <!-- TODO: translate -->
