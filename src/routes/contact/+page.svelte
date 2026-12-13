@@ -6,12 +6,88 @@
   import ContactSearch from '$lib/components/ContactSearch.svelte';
   import { PUBLIC_CDN_HOST as cdnHost } from '$env/static/public';
   import type { PageProps } from './$types';
+  import type { Company } from '$lib/types';
 
   let { data }: PageProps = $props();
 
-  let isLoading = $derived(!data);
-  let companies = $derived(data.companies);
+  let isLoading: boolean = $derived(!data);
+  let companies: Company[] = $derived(data.companies);
+  let count: number = $derived(companies?.length || 48);
+  let description = $derived(m.seo_contact_desc({ count }));
+
+  const title = 'Contact';
+  const canonicalPath = '/contact';
+  const orgId = 'https://interflux.com';
+
+  let affiliates = $derived.by(() => {
+    return companies.map((c) => {
+      const employee = (c.publicMembers ?? []).map((member) => ({
+        '@type': 'Person',
+        name: member.person.fullName,
+        jobTitle: member.title,
+        email: member.email,
+        telephone: member.phoneForRobots ?? member.landlineForRobots,
+        image: member.person.avatarPath
+          ? `${cdnHost}/${member.person.avatarPath}`
+          : undefined
+      }));
+
+      return {
+        '@type': 'Organization',
+        '@id': `https://interflux.com/contact/map/${c.slug}`,
+        name: c.businessName,
+        legalName: c.legalName,
+        url: c.websiteForRobots ?? `https://interflux.com/contact/map/${c.slug}`,
+        email: c.emailGeneral,
+        telephone: c.phoneForRobots,
+        address: c.address,
+        ...(employee.length ? { employee } : {})
+      };
+    });
+  });
+
+  let microData = $derived({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': orgId,
+        url: orgId,
+        name: 'Interflux Electronics',
+        affiliate: affiliates.map((a) => ({ '@id': a['@id'] }))
+      },
+      ...affiliates
+    ]
+  });
+
+  let microDataScript = $derived(
+    '<script type="application/ld+json">' + JSON.stringify(microData) + '</' + 'script>'
+  );
 </script>
+
+<svelte:head>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://cdn.interflux.com/images/public/og/og-contact.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={m.seo_contact_og()} />
+  <meta property="og:url" content="https://interflux.com{canonicalPath}" />
+
+  <link rel="canonical" href="https://interflux.com{canonicalPath}" />
+
+  <link rel="alternate" hreflang="en" href="https://interflux.com{canonicalPath}" />
+  <link rel="alternate" hreflang="de" href="https://interflux.de{canonicalPath}" />
+  <link rel="alternate" hreflang="fr" href="https://interflux.fr{canonicalPath}" />
+  <link rel="alternate" hreflang="nl" href="https://interflux.be{canonicalPath}" />
+  <link rel="alternate" hreflang="zh" href="https://interflux.cn.com{canonicalPath}" />
+  <link rel="alternate" hreflang="es-ES" href="https://interflux.es{canonicalPath}" />
+
+  {@html microDataScript}
+</svelte:head>
 
 <HeaderHero h1={m.contact()} theme="two" />
 

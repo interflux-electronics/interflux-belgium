@@ -202,5 +202,9 @@
   "what_we_do_h": "What we do",
   "what_we_do_p": "We research & develop the **chemistry** needed for soldering **electronics**.",
   "why_interflux": "Why Interflux?",
-  "yes": "yes"
+  "yes": "yes",
+
+  "seo_contact_desc": "Find the right person to talk to. The Interflux Network consists of {count} partners worldwide and is located in key regions for the electronics manufacturing industry.",
+  "seo_contact_og": "Contact Interflux Electronics world wide",
+  "seo_microdata_1": "soldering flux, solder paste, solder wire and solder alloys for the electronics industry"
 }
