@@ -11,7 +11,16 @@
   import chain from '$lib/helpers/chain';
   import { getLanguages } from '$lib/helpers/getLanguages';
   import type { PageProps } from './$types';
-  import type { Product, Use, Quality, Document, Image, Language, Video } from '$lib/types';
+  import type {
+    Product,
+    Use,
+    Quality,
+    Document,
+    Image,
+    Language,
+    Video,
+    OpenGraphImage
+  } from '$lib/types';
   import type { Section } from '$lib/components/AccordionSection.svelte';
 
   let { data }: PageProps = $props();
@@ -158,7 +167,135 @@
   });
 
   let testResultsArray = $derived(product.testResults ? JSON.parse(product.testResults) : []);
+
+  // SEO
+
+  let title = $derived(product.name);
+  let description = $derived(product.pitch || familyLabel);
+
+  // Finds the best image to serve the Open Graph protocol (social media)
+  // The logic below searches through all image variations and find the JPG
+  // which has a width of exact 1200 (or closest to).
+  let ogImage: OpenGraphImage | undefined = $derived.by(() => {
+    const JPGs = product.avatarVariations
+      ? product.avatarVariations.split(',').filter((x) => x.split('.')[1] === 'jpg')
+      : [];
+
+    if (!JPGs.length) {
+      return undefined;
+    }
+
+    const optimalWidth: number = 1200;
+
+    // ['200x200','400x400', ...]
+    const sizes: string[] = JPGs.map((x) => x.split('.')[0].replace('@', ''));
+
+    // [400, 200, 0, -200, ...]
+    const distances: number[] = sizes.map((size) => {
+      const width = Number(size.split('x')[0]);
+      return width - optimalWidth;
+    });
+
+    // [400, 200, 0]
+    const larger: number[] = distances.filter((d) => d >= 0);
+
+    // [-200, ...]
+    const smaller: number[] = distances.filter((d) => d < 0);
+
+    // 0
+    const closestDistance: number = larger.length ? Math.min(...larger) : Math.max(...smaller);
+
+    // "1200x1200"
+    const optimalSize: string | undefined = sizes.find((size) => {
+      return Number(size.split('x')[0]) - optimalWidth === closestDistance;
+    });
+
+    if (!optimalSize) {
+      return undefined;
+    }
+
+    const width: string = optimalSize.split('x')[0];
+    const height: string = optimalSize.split('x')[1];
+    const path = `${cdnHost}/${product.avatarPath}@${width}x${height}.jpg`;
+    const alt = product.avatarAlt;
+
+    return { path, width, height, alt };
+  });
+
+  let productURL = $derived(`https://interflux.com/product/${product.id}`);
+
+  let microData = $derived.by(() => {
+    const { id, name, pitch } = product;
+
+    let productHash = {
+      '@type': 'Product',
+      '@id': productURL,
+      url: productURL,
+      name: name,
+      category: familyLabel,
+      description: pitch,
+      brand: { '@type': 'Brand', name: 'Interflux Electronics' },
+      manufacturer: { '@id': 'https://interflux.com' },
+      productID: id,
+
+      // TODO: all images
+      image: ogImage ? [ogImage.path] : undefined
+      // sku: "IF 2005M",
+      // mpn: "IF 2005M",
+
+      // TODO: qualities and uses
+      // additionalProperty": [
+      //   { "@type": "PropertyValue", "name": "Flash point", "value": "…" }
+      // ],
+
+      // TODO: compliance
+      // "hasCertification": [
+      //   { "@type": "Certification", "name": "IPC J-STD-004B" }
+      // ],
+
+      // TODO: documents
+      // "subjectOf": [{ "@id": "https://cdn.interflux.com/…pdf" }],
+      // DigitalDocument nodes (url, name, encodingFormat: application/pdf, inLanguage
+
+      // TODO: superiorProduct
+      // "isRelatedTo": { "@id": "https://interflux.com/product/…" },
+    };
+
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': 'https://interflux.com',
+          url: 'https://interflux.com',
+          name: 'Interflux Electronics'
+        },
+        productHash
+      ]
+    };
+  });
+
+  let microDataScript = $derived(
+    '<script type="application/ld+json">' + JSON.stringify(microData) + '</' + 'script>'
+  );
 </script>
+
+<svelte:head>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+
+  {#if ogImage}
+    <meta property="og:image" content={ogImage.path} />
+    <meta property="og:image:width" content={ogImage.width} />
+    <meta property="og:image:height" content={ogImage.height} />
+    <meta property="og:image:alt" content={ogImage.alt} />
+  {/if}
+
+  {@html microDataScript}
+</svelte:head>
 
 <div class="liner">
   <nav id="back-nav">

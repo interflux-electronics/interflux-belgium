@@ -68,6 +68,13 @@ export interface Video {
   // ...
 }
 
+export interface OpenGraphImage {
+  path: string;
+  width: string;
+  height: string;
+  alt: string;
+}
+
 export type ImageSize = `${number}x${number}`;
 export type ImageExtension = 'webp' | 'jpg' | 'png' | 'svg' | 'mp4' | 'webm' | 'ogg';
 export type Variation = `@${ImageSize}.${ImageExtension}`;
