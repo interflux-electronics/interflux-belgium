@@ -72,19 +72,6 @@
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content="https://cdn.interflux.com/images/public/og/og-contact.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={m.seo_contact_og()} />
-  <meta property="og:url" content="https://interflux.com{canonicalPath}" />
-
-  <link rel="canonical" href="https://interflux.com{canonicalPath}" />
-
-  <link rel="alternate" hreflang="en" href="https://interflux.com{canonicalPath}" />
-  <link rel="alternate" hreflang="de" href="https://interflux.de{canonicalPath}" />
-  <link rel="alternate" hreflang="fr" href="https://interflux.fr{canonicalPath}" />
-  <link rel="alternate" hreflang="nl" href="https://interflux.be{canonicalPath}" />
-  <link rel="alternate" hreflang="zh" href="https://interflux.cn.com{canonicalPath}" />
-  <link rel="alternate" hreflang="es-ES" href="https://interflux.es{canonicalPath}" />
 
   {@html microDataScript}
 </svelte:head>
