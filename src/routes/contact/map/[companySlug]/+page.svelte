@@ -7,7 +7,7 @@
 
   let company: Company = $derived(data.company);
   let title = $derived(company.businessName);
-  let description = $derived(company.businessName);
+  let description = $derived(company.description || m.seo_contact_partner_desc());
 </script>
 
 <svelte:head>
