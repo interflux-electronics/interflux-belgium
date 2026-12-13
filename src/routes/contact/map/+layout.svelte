@@ -49,9 +49,6 @@
   // Here we store mounted Svelte components so we can tear them down upon leaving this page.
   let markerComponents: ReturnType<typeof mount>[] = [];
 
-  // The mounted components are not reactive unless they are a $state object we keep and update.
-  let markerProps: MarkerProps[] = [];
-
   // How much the marker should be off center when zooming in
   let markerOffset: [number, number] = $derived.by(() => {
     let x = 0;
@@ -88,13 +85,6 @@
   $effect(() => {
     if (mapboxReady && company) {
       centerOnCompanyAndZoomIn();
-    }
-  });
-
-  // Update state for mounted components
-  $effect(() => {
-    for (const props of markerProps) {
-      props.active = props.company.id === company?.id;
     }
   });
 
@@ -145,17 +135,20 @@
       }
 
       const host = document.createElement('div');
-      const props = $state<MarkerProps>({
+      const props: MarkerProps = {
         company: c,
-        active: c.id === company?.id
-      });
+
+        // HACK: here we use a getter to make MapMarker re-read company instead of one-time snapshot.
+        get active() {
+          return c.id === company?.id;
+        }
+      };
       const component = mount(MapMarker, {
         target: host,
         props
       });
 
       markerComponents.push(component);
-      markerProps.push(props);
 
       const icon = host.querySelector<HTMLElement>('.icon');
       const shadow = host.querySelector<HTMLElement>('.shadow');
