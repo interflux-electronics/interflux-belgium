@@ -45,7 +45,7 @@
 
     .overlay {
       position: fixed;
-      background: rgba(var(--blue-5), 0.97);
+      background: rgba(#16385a, 0.95); // blue-5
       top: 0; // using width and height instead breaks when scrolling
       bottom: 0;
       left: 0;
