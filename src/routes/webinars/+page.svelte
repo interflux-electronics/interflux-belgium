@@ -26,6 +26,9 @@
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content="https://cdn.interflux.com/images/public/og/og-webinars.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={m.interflux_logo()} />
 </svelte:head>
 
 <HeaderHero h1={m.webinars()} theme="three" />

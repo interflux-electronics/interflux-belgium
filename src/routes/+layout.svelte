@@ -45,9 +45,6 @@
   <meta property="og:locale" content={locale} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://interflux.com{canonicalPath}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={m.interflux_logo()} />
 
   <link rel="canonical" href="https://interflux.com{canonicalPath}" />
 

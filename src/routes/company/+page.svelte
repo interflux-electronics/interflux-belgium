@@ -95,6 +95,9 @@
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content="https://cdn.interflux.com/images/public/og/og-company.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={m.interflux_logo()} />
 
   {@html microDataScript}
 </svelte:head>
