@@ -21,11 +21,12 @@
     Image,
     Language,
     Video,
-    OpenGraphImage
+    ImageVariant
   } from '$lib/types';
   import type { Section } from '$lib/components/AccordionSection.svelte';
 
   let { data }: PageProps = $props();
+
   let product: Product = $derived(data.product);
 
   let status = $derived(product.status);
