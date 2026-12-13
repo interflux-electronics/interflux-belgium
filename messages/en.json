@@ -209,5 +209,7 @@
   "seo_documents_desc": "Request technical datasheets, MSDS, RoHS, REACH and other helpful documents.",
   "seo_contact_desc": "Find the right person to talk to. The Interflux Network consists of {count} partners worldwide and is located in key regions for the electronics manufacturing industry.",
   "seo_contact_map_desc": "See the Interflux Network on a map.",
-  "seo_homepage_desc": "Producer of soldering flux, solder paste, solder wire, solder alloys and auxiliaries for the electronics manufacturing industry"
+  "seo_contact_partner_desc": "Trusted parnter of Interflux",
+  "seo_homepage_desc": "Producer of soldering flux, solder paste, solder wire, solder alloys and auxiliaries for the electronics manufacturing industry",
+  "seo_webinars_desc": "See videos in which Steven Teliszewski's walks you through research and findings relevant for electronics manufacturers such as: chemical reliability, low melting point alloys, ..."
 }

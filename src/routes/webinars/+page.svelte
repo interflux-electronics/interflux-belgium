@@ -15,7 +15,18 @@
   let pastWebinars: Webinar[] = $derived(chain(webinars).rejectBy('isUpcoming').toArray());
 
   let stevenYears = $derived(new Date().getFullYear() - 1999);
+
+  const title = m.webinars();
+  const description = m.seo_webinars_desc();
 </script>
+
+<svelte:head>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://cdn.interflux.com/images/public/og/og-webinars.jpg" />
+</svelte:head>
 
 <HeaderHero h1={m.webinars()} theme="three" />
 
