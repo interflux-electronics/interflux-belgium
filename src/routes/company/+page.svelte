@@ -5,8 +5,99 @@
   import { Button } from '$lib/components';
   import ResponsiveVideo from '$lib/components/ResponsiveVideo.svelte';
 
+  const title = m.company();
+  const description = m.seo_homepage_desc();
+  const orgId = 'https://interflux.com';
+
   let count = $derived(new Date().getFullYear() - 1980);
+
+  let microData = $derived({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': orgId,
+        url: orgId,
+        name: 'Interflux Electronics',
+        legalName: 'Interflux Electronics NV',
+        logo: `${cdnHost}/images/logos/interflux-electronics-logo-blue.svg`,
+        image: `${cdnHost}/images/public/interflux-building/interflux-building@800x1067.jpg`,
+        email: 'info@interflux.com',
+        telephone: '+3292514959',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Eddastraat 51',
+          addressLocality: 'Gent',
+          addressRegion: 'Oost-Vlaanderen',
+          postalCode: '9042',
+          addressCountry: 'BE'
+        },
+        founder: {
+          '@type': 'Person',
+          givenName: 'Daniel',
+          familyName: 'Werkhoven',
+          jobTitle: 'Founder & CEO'
+        },
+        employee: [
+          {
+            '@type': 'Person',
+            givenName: 'Steven',
+            familyName: 'Teliszewski',
+            jobTitle: 'Chief Operational Officer (COO)'
+          },
+          {
+            '@type': 'Person',
+            givenName: 'Annick',
+            familyName: 'Peeters',
+            jobTitle: 'Laboratory Manager / REACH Coordinator'
+          },
+          {
+            '@type': 'Person',
+            givenName: 'Katrien',
+            familyName: 'Van Hyfte',
+            jobTitle: 'Head of Accounting / Finances / HR / Purchase'
+          }
+        ],
+        brand: [
+          {
+            '@type': 'Brand',
+            name: 'Interflux',
+            logo: `${cdnHost}/images/logos/interflux-electronics-logo-white-on-blue.svg`,
+            description: m.seo_homepage_desc(),
+            url: 'https://interflux.com'
+          },
+          {
+            '@type': 'Brand',
+            name: 'LMPA-Q',
+            logo: `${cdnHost}/images/logos/LMPA-Q-logo-orange-square.svg`,
+            description: m.LMPA_Q_solder_alloy(),
+            url: 'https://lmpa-q.com'
+          },
+          {
+            '@type': 'Brand',
+            name: 'ICSF',
+            description: m.ICSF_jet_fluxer(),
+            url: 'https://selective-fluxing.com'
+          }
+        ]
+      }
+    ]
+  });
+
+  let microDataScript = $derived(
+    '<script type="application/ld+json">' + JSON.stringify(microData) + '</' + 'script>'
+  );
 </script>
+
+<svelte:head>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://cdn.interflux.com/images/public/og/og-company.jpg" />
+
+  {@html microDataScript}
+</svelte:head>
 
 <section id="iso">
   <div class="liner">
