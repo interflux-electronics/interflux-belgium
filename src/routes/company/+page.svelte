@@ -405,6 +405,9 @@
   }
 
   #iso2 {
+    .liner {
+      flex-direction: column;
+    }
     img {
       max-width: 100%;
     }
