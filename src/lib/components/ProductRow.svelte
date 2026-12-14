@@ -81,7 +81,7 @@
         {/if}
       </div>
       {#if isReplaced}
-        <p>{m.a_has_been_replace_by_b({ a: product.name, b: product.superiorProduct.name })}</p>
+        <p>{m.a_has_been_replaced_by_b({ a: product.name, b: product.superiorProduct.name })}</p>
       {:else}
         {#if product.pitch}
           <div class="pitch">

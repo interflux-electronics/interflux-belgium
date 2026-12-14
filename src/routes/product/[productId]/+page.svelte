@@ -315,7 +315,7 @@
           {#if isReplaced}
             <div id="replaced-by">
               <p>
-                {m.a_has_been_replace_by_b({ a: product.name, b: product.superiorProduct.name })}
+                {m.a_has_been_replaced_by_b({ a: product.name, b: product.superiorProduct.name })}
               </p>
               {#if product.pitch}
                 <div id="pitch">
