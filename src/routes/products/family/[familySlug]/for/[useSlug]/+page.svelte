@@ -1,8 +1,8 @@
 <script lang="ts">
   import { m } from '$lib/paraglide/messages';
   import ProductList from '$lib/components/ProductList.svelte';
-  import capitalize from '$lib/helpers/capitalize';
   import chain from '$lib/helpers/chain';
+  import familyForUseTranslation from '$lib/helpers/familyForUseTranslation';
   import type { PageProps } from './$types';
   import type { Product, Use, GroupBy, ProductFamily } from '$lib/types';
 
@@ -10,8 +10,8 @@
   let products: Product[] = $derived(data.products);
   let family: ProductFamily = $derived(data.family);
   let use: Use = $derived(data.use);
-  let title = $derived(`${capitalize(family.namePlural)} for ${use.text}`); // TODO
   let groupBy: GroupBy = 'mainFamilyForUse';
+  let title = $derived(familyForUseTranslation(family, use));
 
   let description = $derived.by(() => {
     const sorted = chain(products).sortBy('rankAmongProducts');

@@ -4,6 +4,7 @@
   import ProductListDemoted from '$lib/components/ProductListDemoted.svelte';
   import chain from '$lib/helpers/chain';
   import capitalize from '$lib/helpers/capitalize';
+  import familyForUseTranslation from '$lib/helpers/familyForUseTranslation';
   import { m } from '$lib/paraglide/messages';
   import { page } from '$app/state';
   import type { Product, ProductFamily, GroupBy, Use } from '$lib/types';
@@ -144,7 +145,7 @@
           .toArray()
           .map((productUse) => {
             const product = productUse.product;
-            const overrides = {};
+            const overrides: any = {};
 
             // Products can be given a ranking order unique to one of their Uses.
             // That ranking lives on the relation in-between model called ProductUse.
@@ -171,7 +172,7 @@
 
         const group: Group = {
           id: use.id,
-          title: `For ${use.text}`, // TODO: translate
+          title: m.products_for_use({ use: use.text }),
           featured: filterFeatured(subset),
           hidden: filterHidden(subset)
         };
@@ -188,10 +189,13 @@
       return mainFamilies.map((mainFamily) => {
         const subset = chain(products).filterBy('mainFamily', mainFamily).toArray();
 
-        // Hide the title when on products/family/[familySlug]/for/[useSlug]
-        // Because the <h1> will be identical to the <h2>
-        const title =
-          use && family ? undefined : `${capitalize(mainFamily.namePlural)} for ${use?.text}`;
+        let title: string | undefined;
+
+        // Only set the title when not on the /products/family/[familySlug]/for/[useSlug] route.
+        // On that route the <h2> would be identical to the <h1> above.
+        if (use && !family) {
+          title = familyForUseTranslation(mainFamily, use);
+        }
 
         const group: Group = {
           id: mainFamily.id,

@@ -37,7 +37,7 @@ export const load: PageServerLoad = async ({ parent, fetch, params }) => {
   };
 };
 
-// TODO: SEO
+// TODO: mobile nav
 
 // afterModel(model) {
 //   super.activate();
