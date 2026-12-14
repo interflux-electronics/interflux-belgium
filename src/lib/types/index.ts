@@ -130,11 +130,11 @@ export interface Product {
 
 export interface ProductFamily {
   id: string;
-  nameSingle?: string;
-  namePlural?: string;
+  slug: string;
+  nameSingle: string;
+  namePlural: string;
   productFamily?: string;
   rank?: number;
-  slug?: string;
   gist?: string;
   theFullMonty?: string;
   products?: Product[];
